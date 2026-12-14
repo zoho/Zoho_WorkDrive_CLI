@@ -1,0 +1,955 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Zoho WorkDrive Documentation",
+    "description": "WorkDrive API",
+    "license": {
+      "name": "Apache 2.0"
+    },
+    "version": "1.0"
+  },
+  "servers": [
+    {
+      "url": "https://www.zohoapis.com/workdrive"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Team Folder Members"
+    }
+  ],
+  "paths": {
+    "/api/v1/members/{member_id}": {
+      "delete": {
+        "tags": [
+          "Team Folder Members"
+        ],
+        "summary": "Delete Member from Team Folder",
+        "description": "Removes the specified user or group from the team folder collaboration list.",
+        "operationId": "Delete_Team_Folder_Member",
+        "parameters": [
+          {
+            "name": "member_id",
+            "in": "path",
+            "description": "The ID that is created when a member is added to a team folder.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successfully deleted",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Members"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "U001": {
+                    "summary": "User not logged in. Please Log in",
+                    "description": "U001"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "R302": {
+                    "summary": "Minimum one admin should be available",
+                    "description": "R302"
+                  },
+                  "R253": {
+                    "summary": "Client user cannot perform any action on another client user",
+                    "description": "R253"
+                  },
+                  "I001": {
+                    "summary": "App details not available",
+                    "description": "I001"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "R004": {
+                    "summary": "Invalid resourceId passed. Please use a valid resourceId",
+                    "description": "R004"
+                  },
+                  "R210": {
+                    "summary": "Invalid permission id, Resource not shared",
+                    "description": "R210"
+                  },
+                  "I007": {
+                    "summary": "Unauthorized App",
+                    "description": "I007"
+                  },
+                  "R209": {
+                    "summary": "Unknown sharetype",
+                    "description": "R209"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "F000": {
+                    "summary": "General Exception",
+                    "description": "F000"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "iam-oauth2-schema": [
+              "WorkDrive.teamfolders.sharing.DELETE"
+            ]
+          }
+        ]
+      },
+      "patch": {
+        "tags": [
+          "Team Folder Members"
+        ],
+        "summary": "Update Member Role in Team Folder",
+        "description": "Updates the access role of a shared member in the specified team folder.",
+        "operationId": "Update_Team_Folder_Member",
+        "parameters": [
+          {
+            "name": "member_id",
+            "in": "path",
+            "description": "The ID that is created when a member is added into a team folder.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/vnd.api+json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "title": "Update Member Role in Team Folder",
+                    "required": [
+                      "type"
+                    ],
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "description": "The JSON:API resource type. Always \"members\".",
+                        "enum": [
+                          "members"
+                        ]
+                      },
+                      "attributes": {
+                        "type": "object",
+                        "properties": {
+                          "role_id": {
+                            "type": "integer",
+                            "description": "The ID that represents the role given to the member in the team folder. Allowed values: 1 (Admin), 2 (Organizer), 5 (Editor), 6 (Commenter), 34 (Viewer).",
+                            "example": "2"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "data": {
+                    "type": "members",
+                    "attributes": {
+                      "role_id": "2"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Members"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "R215": {
+                    "summary": "Resource owned by user or already shared to user",
+                    "description": "R215"
+                  },
+                  "R004": {
+                    "summary": "Invalid resourceId passed. Please use a valid resourceId",
+                    "description": "R004"
+                  },
+                  "R214": {
+                    "summary": "Unknown shareTo zuid / emailid",
+                    "description": "R214"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "U001": {
+                    "summary": "User not logged in. Please Log in",
+                    "description": "U001"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "R253": {
+                    "summary": "Client user cannot perform any action on another client user",
+                    "description": "R253"
+                  },
+                  "R208": {
+                    "summary": "Can not share libraries to user",
+                    "description": "R208"
+                  },
+                  "R219": {
+                    "summary": "Invalid space id",
+                    "description": "R219"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "I001": {
+                    "summary": "App details not available",
+                    "description": "I001"
+                  },
+                  "I045": {
+                    "summary": "Workspace is not associated with app",
+                    "description": "I045"
+                  },
+                  "R707": {
+                    "summary": "Cannot share Resource to the group of another team",
+                    "description": "R707"
+                  },
+                  "R708": {
+                    "summary": "Group with mentioned id not available",
+                    "description": "R708"
+                  },
+                  "I007": {
+                    "summary": "Unauthorized App",
+                    "description": "I007"
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "R209": {
+                    "summary": "Unknown sharetype",
+                    "description": "R209"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "F000": {
+                    "summary": "General Exception",
+                    "description": "F000"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "iam-oauth2-schema": [
+              "WorkDrive.teamfolders.sharing.UPDATE"
+            ]
+          }
+        ]
+      }
+    },
+    "/api/v1/members": {
+      "post": {
+        "tags": [
+          "Team Folder Members"
+        ],
+        "summary": "Create Team Folder Members",
+        "description": "Supports Add Members To Team Folder and Add Groups to Team Folder",
+        "operationId": "Create_Team_Folder_Members",
+        "requestBody": {
+          "content": {
+            "application/vnd.api+json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "data": {
+                        "title": "Add Members To Team Folder",
+                        "required": [
+                          "type"
+                        ],
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "description": "The JSON:API resource type. Always \"members\".",
+                            "enum": [
+                              "members"
+                            ]
+                          },
+                          "attributes": {
+                            "type": "object",
+                            "properties": {
+                              "resource_id": {
+                                "type": "string",
+                                "description": "The unique ID of a team folder.",
+                                "example": "ly9zm0170fb40015f4e2297a144e2b68cfa68"
+                              },
+                              "shared_type": {
+                                "type": "string",
+                                "description": "Allowed value: \"workspace\".",
+                                "example": "workspace"
+                              },
+                              "email_id": {
+                                "type": "string",
+                                "description": "The email of the user who will be added to the team folder.",
+                                "example": "reyansh.ahuja@zylker.com"
+                              },
+                              "role_id": {
+                                "type": "integer",
+                                "description": "The ID that represents the role given to the member in the team folder. Allowed values: 1 (Admin), 2 (Organizer), 5 (Editor), 6 (Commenter), 34 (Viewer).",
+                                "example": "5"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "example": {
+                      "data": {
+                        "type": "members",
+                        "attributes": {
+                          "resource_id": "ly9zm0170fb40015f4e2297a144e2b68cfa68",
+                          "shared_type": "workspace",
+                          "email_id": "reyansh.ahuja@zylker.com",
+                          "role_id": "5"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "data": {
+                        "title": "Add Groups to Team Folder",
+                        "required": [
+                          "type"
+                        ],
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "description": "The JSON:API resource type. Always \"members\".",
+                            "enum": [
+                              "members"
+                            ]
+                          },
+                          "attributes": {
+                            "type": "object",
+                            "properties": {
+                              "resource_id": {
+                                "type": "string",
+                                "description": "The unique ID of a team folder.",
+                                "example": "8fv34f20c00bf4b6840e4b8b5628fc7750514"
+                              },
+                              "shared_type": {
+                                "type": "string",
+                                "description": "Allowed value: groupmembers.",
+                                "example": "groupmembers"
+                              },
+                              "role_id": {
+                                "type": "integer",
+                                "description": "The ID that represents the role given to the member in the team folder. Allowed values: 1 (Admin), 2 (Organizer), 5 (Editor), 6 (Commenter), 34 (Viewer).",
+                                "example": "6"
+                              },
+                              "share_to": {
+                                "type": "string",
+                                "description": "Mention the \"group_id\" of the group that needs to be added to the team folder.",
+                                "example": "lv0t141d6ad9fc3e44dde94b823bae4dcb31b-23000000021001"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "example": {
+                      "data": {
+                        "type": "members",
+                        "attributes": {
+                          "resource_id": "8fv34f20c00bf4b6840e4b8b5628fc7750514",
+                          "shared_type": "groupmembers",
+                          "role_id": "6",
+                          "share_to": "lv0t141d6ad9fc3e44dde94b823bae4dcb31b-23000000021001"
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Members"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "R215": {
+                    "summary": "Resource owned by user or already shared to user",
+                    "description": "R215"
+                  },
+                  "R004": {
+                    "summary": "Invalid resourceId passed. Please use a valid resourceId",
+                    "description": "R004"
+                  },
+                  "R214": {
+                    "summary": "Unknown shareTo zuid / emailid",
+                    "description": "R214"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "U001": {
+                    "summary": "User not logged in. Please Log in",
+                    "description": "U001"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "R253": {
+                    "summary": "Client user cannot perform any action on another client user",
+                    "description": "R253"
+                  },
+                  "R208": {
+                    "summary": "Can not share libraries to user",
+                    "description": "R208"
+                  },
+                  "R219": {
+                    "summary": "Invalid space id",
+                    "description": "R219"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "I001": {
+                    "summary": "App details not available",
+                    "description": "I001"
+                  },
+                  "I045": {
+                    "summary": "Workspace is not associated with app",
+                    "description": "I045"
+                  },
+                  "R707": {
+                    "summary": "Cannot share Resource to the group of another team",
+                    "description": "R707"
+                  },
+                  "R708": {
+                    "summary": "Group with mentioned id not available",
+                    "description": "R708"
+                  },
+                  "I007": {
+                    "summary": "Unauthorized App",
+                    "description": "I007"
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "R209": {
+                    "summary": "Unknown sharetype",
+                    "description": "R209"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "F000": {
+                    "summary": "General Exception",
+                    "description": "F000"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "iam-oauth2-schema": [
+              "WorkDrive.teamfolders.sharing.CREATE"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AppShareData": {
+        "type": "object",
+        "properties": {
+          "appData": {
+            "$ref": "#/components/schemas/AppData"
+          },
+          "association_id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "entity_id": {
+            "type": "string"
+          },
+          "entity_label": {
+            "type": "string"
+          },
+          "entity_value": {
+            "type": "string"
+          }
+        }
+      },
+      "IntegrationEntityMembers": {
+        "type": "object",
+        "properties": {
+          "cursorLink": {
+            "$ref": "#/components/schemas/CursorLink"
+          },
+          "integrationEntityMemberId": {
+            "type": "string"
+          },
+          "resourceId": {
+            "type": "string"
+          },
+          "emailId": {
+            "type": "string"
+          },
+          "shareTo": {
+            "type": "string"
+          },
+          "roleId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "entityId": {
+            "type": "string"
+          },
+          "module": {
+            "type": "string"
+          },
+          "sharedTime": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "sharedTimeForDisplay": {
+            "type": "string"
+          },
+          "associatedId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "sharedBy": {
+            "type": "string"
+          },
+          "integrationEntityId": {
+            "type": "string"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "resourceType": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "spaceId": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": "string"
+          },
+          "permissionId": {
+            "type": "string"
+          }
+        }
+      },
+      "SharedToEntityInformation": {
+        "type": "object",
+        "properties": {
+          "displayName": {
+            "type": "string"
+          },
+          "emailId": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": "string"
+          },
+          "entityLabel": {
+            "type": "string"
+          },
+          "entityLabelI18": {
+            "type": "string"
+          },
+          "type": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "collaboratorsCount": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "AppData": {
+        "type": "object",
+        "properties": {
+          "cursorLink": {
+            "$ref": "#/components/schemas/CursorLink"
+          },
+          "appKey": {
+            "type": "string"
+          },
+          "appName": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "appType": {
+            "type": "string"
+          },
+          "installationKey": {
+            "type": "string"
+          },
+          "canDissociate": {
+            "type": "boolean"
+          },
+          "serviceOrgTypeId": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "ResourceShareInfo": {
+        "type": "object",
+        "properties": {
+          "cursorLink": {
+            "$ref": "#/components/schemas/CursorLink"
+          },
+          "resource_type": {
+            "type": "string"
+          },
+          "customized": {
+            "type": "boolean"
+          },
+          "id": {
+            "type": "string"
+          },
+          "resourceName": {
+            "type": "string"
+          },
+          "collaboratorsCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "groupsCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "associationsCount": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "CursorLink": {
+        "type": "object",
+        "properties": {
+          "cursor": {
+            "$ref": "#/components/schemas/Cursor"
+          }
+        }
+      },
+      "ResourceShareMeta": {
+        "type": "object",
+        "properties": {
+          "resourceShareInfo": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ResourceShareInfo"
+            }
+          }
+        }
+      },
+      "Cursor": {
+        "type": "object",
+        "properties": {
+          "hasNext": {
+            "type": "boolean"
+          },
+          "next": {
+            "type": "string"
+          }
+        }
+      },
+      "Members": {
+        "type": "object",
+        "properties": {
+          "cursorLink": {
+            "$ref": "#/components/schemas/CursorLink"
+          },
+          "memberid": {
+            "type": "string"
+          },
+          "resource_id": {
+            "type": "string"
+          },
+          "shared_type": {
+            "type": "string"
+          },
+          "shared_time_in_millis": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "shared_time": {
+            "type": "string"
+          },
+          "shared_time_I18": {
+            "type": "string"
+          },
+          "shared_by_zuid": {
+            "type": "string"
+          },
+          "shared_by": {
+            "type": "string"
+          },
+          "shared_to_entity": {
+            "type": "string"
+          },
+          "shared_status": {
+            "type": "string"
+          },
+          "email_id": {
+            "type": "string"
+          },
+          "display_name": {
+            "type": "string"
+          },
+          "role_id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "avatar_url": {
+            "type": "string"
+          },
+          "is_password_protected": {
+            "type": "boolean"
+          },
+          "allow_download": {
+            "type": "boolean"
+          },
+          "can_link_to_docs": {
+            "type": "boolean"
+          },
+          "password": {
+            "type": "string"
+          },
+          "expiration_date": {
+            "type": "string"
+          },
+          "send_notification_mail": {
+            "type": "boolean"
+          },
+          "message": {
+            "type": "string"
+          },
+          "share_to": {
+            "type": "string"
+          },
+          "shareToEntityInfo": {
+            "$ref": "#/components/schemas/SharedToEntityInformation"
+          },
+          "expiry_in_millis": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "delete_from_propagated_space": {
+            "type": "boolean"
+          },
+          "relation_type": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "owner": {
+            "type": "string"
+          },
+          "role_name": {
+            "type": "string"
+          },
+          "shared_to_member_type": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "allowSharingOutside": {
+            "type": "boolean"
+          },
+          "resMeta": {
+            "$ref": "#/components/schemas/ResourceShareMeta"
+          },
+          "appShareData": {
+            "$ref": "#/components/schemas/AppShareData"
+          },
+          "isRestricted": {
+            "type": "boolean"
+          },
+          "isSharedToPartOfLib": {
+            "type": "boolean"
+          },
+          "isSharedViaWorkflow": {
+            "type": "boolean"
+          },
+          "integrationentitymembers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/IntegrationEntityMembers"
+            }
+          },
+          "isExpired": {
+            "type": "boolean"
+          },
+          "shareToMemberType": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "orgInvitedUser": {
+            "type": "boolean"
+          },
+          "type": {
+            "type": "string",
+            "readOnly": true
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "iam-oauth2-schema": {
+        "type": "oauth2",
+        "flows": {
+          "authorizationCode": {
+            "authorizationUrl": "https://accounts.zoho.com/oauth/v2/auth",
+            "tokenUrl": "https://accounts.zoho.com/oauth/v2/token",
+            "scopes": {
+              "WorkDrive.teamfolders.sharing.CREATE": "Add members to a team folder and share files and folders.",
+              "WorkDrive.teamfolders.sharing.UPDATE": "Update the role of team folder members and update access level of file/folder collaborators.",
+              "WorkDrive.teamfolders.sharing.DELETE": "Remove members from a team folder and remove access for collaborators on files and folders."
+            }
+          }
+        }
+      }
+    }
+  }
+}

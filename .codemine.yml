@@ -1,0 +1,221 @@
+version: 1.0
+interrupt: none
+executeOn: cloud
+stages:
+- checkout
+- build
+- test
+- deploy
+jobs:
+  SourceCheckout:
+    description: Checkout source code from repository
+    type: source-checkout
+    stage: checkout
+    timeout: 10
+    priority: major
+    parameters:
+      branch: $CM_BRANCH
+  SAMPLE_DisplayFiles:
+    description: SAMPLE - Display checked out files from source checkout
+    type: custom
+    stage: checkout
+    after:
+    - SourceCheckout
+    timeout: 5
+    priority: major
+    parameters:
+      image:
+        type: CodeMine
+        path: alpine:latest
+        resetEntryPoint: false
+        publicImage: false
+      scripts:
+      - echo "=== Listing Checkout Files ==="
+      - ls -la
+      - echo "=== File & Folder Count ==="
+      - 'echo "Number of files: $(find . -maxdepth 1 -type f | wc -l)"'
+      - 'echo "Number of folders: $(find . -maxdepth 1 -type d | wc -l)"'
+      requiredArtifacts:
+      - SourceCheckout
+  SAMPLE_SetupVariables:
+    description: SAMPLE - Store variables to be accessed by other jobs
+    type: custom
+    stage: checkout
+    after:
+    - SAMPLE_DisplayFiles
+    timeout: 5
+    priority: major
+    parameters:
+      image:
+        type: CodeMine
+        path: alpine:latest
+        resetEntryPoint: false
+        publicImage: false
+      scripts:
+      - echo "Setting up pipeline runtime variables..."
+      - mkdir -p workspace/config
+      - echo "ENVIRONMENT=production" > workspace/config/pipeline.env
+      - echo "BUILD_NUMBER=42" >> workspace/config/pipeline.env
+      - echo "DEPLOY_TARGET=cloud-server-01" >> workspace/config/pipeline.env
+      - echo "BUILD_DATE=$(date +%Y-%m-%d)" >> workspace/config/pipeline.env
+      - echo "=== Variables stored in .env file ==="
+      - cat workspace/config/pipeline.env
+      capture:
+        env:
+          path: workspace/config/pipeline.env
+  SAMPLE_BuildApp:
+    description: SAMPLE - Build application using checked out source code
+    type: custom
+    stage: build
+    timeout: 20
+    priority: major
+    parameters:
+      image:
+        type: CodeMine
+        path: alpine:latest
+        resetEntryPoint: false
+        publicImage: false
+      beforeScripts:
+      - echo "=== Preparing Build Environment ==="
+      - 'echo "Using ENVIRONMENT: $ENVIRONMENT"'
+      - 'echo "Using BUILD_NUMBER: ${BUILD_NUMBER}"'
+      scripts:
+      - echo "=== Building Application ==="
+      - echo "Received artifacts from SourceCheckout:"
+      - ls -la
+      - echo "Compiling source files..."
+      - mkdir -p workspace/build/classes
+      - echo "Build completed at $(date)" > workspace/build/build-info.txt
+      - 'echo "Version: ${BUILD_VERSION}" >> workspace/build/build-info.txt'
+      - echo "=== Build Output ==="
+      - ls -la workspace/build/
+      afterScripts:
+      - echo "=== Build Phase Complete ==="
+      requiredArtifacts:
+      - SourceCheckout
+      capture:
+        artifacts:
+          paths:
+          - workspace/build/**
+  SAMPLE_IntegrationTests_PARALLEL_EXECUTION:
+    description: SAMPLE - Run integration tests in parallel with unit tests
+    type: custom
+    stage: test
+    timeout: 15
+    priority: major
+    parameters:
+      image:
+        type: CodeMine
+        path: alpine:latest
+        resetEntryPoint: false
+        publicImage: false
+      scripts:
+      - echo "=== Running Integration Tests ==="
+      - echo "Accessing build artifacts:"
+      - ls -la workspace/build/
+      - cat workspace/build/build-info.txt
+      - 'echo "Integration Test 1: API connectivity... PASSED"'
+      - 'echo "Integration Test 2: Database connection... PASSED"'
+      - 'echo "Integration Tests: 2/2 PASSED"'
+      - mkdir -p workspace/test-results
+      - echo "integration_tests_passed=2" > workspace/test-results/integration-report.txt
+      - echo "integration_tests_failed=0" >> workspace/test-results/integration-report.txt
+      requiredArtifacts:
+      - SAMPLE_BuildApp
+      capture:
+        artifacts:
+          paths:
+          - workspace/test-results/integration-report.txt
+  SAMPLE_UnitTests_PARALLEL_EXECUTION:
+    description: SAMPLE - Run unit tests in parallel with integration tests
+    type: custom
+    stage: test
+    timeout: 15
+    priority: major
+    parameters:
+      image:
+        type: CodeMine
+        path: alpine:latest
+        resetEntryPoint: false
+        publicImage: false
+      scripts:
+      - echo "=== Running Unit Tests ==="
+      - echo "Accessing build artifacts:"
+      - ls -la workspace/build/
+      - 'echo "Test 1: Main class validation... PASSED"'
+      - 'echo "Test 2: Utils class validation... PASSED"'
+      - 'echo "Test 3: Configuration loading... PASSED"'
+      - 'echo "Unit Tests: 3/3 PASSED"'
+      - mkdir -p workspace/test-results
+      - echo "unit_tests_passed=3" > workspace/test-results/unit-report.txt
+      - echo "unit_tests_failed=0" >> workspace/test-results/unit-report.txt
+      requiredArtifacts:
+      - SAMPLE_BuildApp
+      capture:
+        artifacts:
+          paths:
+          - workspace/test-results/unit-report.txt
+  SAMPLE_AggregateResults:
+    description: SAMPLE - Collect and aggregate all test results
+    type: custom
+    stage: test
+    after:
+    - SAMPLE_IntegrationTests_PARALLEL_EXECUTION
+    - SAMPLE_UnitTests_PARALLEL_EXECUTION
+    timeout: 5
+    priority: major
+    parameters:
+      image:
+        type: CodeMine
+        path: alpine:latest
+        resetEntryPoint: false
+        publicImage: false
+      scripts:
+      - echo "=== Aggregating Test Results ==="
+      - echo "--- Unit Test Report ---"
+      - cat workspace/test-results/unit-report.txt
+      - echo "--- Integration Test Report ---"
+      - cat workspace/test-results/integration-report.txt
+      - echo "=== All Tests Passed Successfully ==="
+      requiredArtifacts:
+      - SAMPLE_UnitTests_PARALLEL_EXECUTION
+      - SAMPLE_IntegrationTests_PARALLEL_EXECUTION
+  SAMPLE_DeployApp_CONDITIONAL_EXECUTION:
+    description: SAMPLE - Deploy application to production - main branch only
+    type: custom
+    stage: deploy
+    timeout: 15
+    priority: major
+    parameters:
+      image:
+        type: CodeMine
+        path: alpine:latest
+        resetEntryPoint: false
+        publicImage: false
+      beforeScripts:
+      - echo "=== Pre-Deployment Checks ==="
+      - 'echo "Branch: $CM_BRANCH"'
+      - 'echo "Target Environment: $ENVIRONMENT"'
+      scripts:
+      - echo "=== Starting Deployment ==="
+      - echo "Deploying build artifacts:"
+      - ls -la workspace/build/
+      - cat workspace/build/build-info.txt
+      - echo "Connecting to deployment target..."
+      - echo "Uploading application files..."
+      - echo "Restarting services..."
+      - echo "Verifying deployment..."
+      - echo "=== Deployment Successful ==="
+      afterScripts:
+      - echo "=== Deployment Complete ==="
+      requiredArtifacts:
+      - SAMPLE_BuildApp
+    rules:
+    - ifCriteria: $CM_BRANCH == "main"
+    - ifCriteria: $CM_BRANCH =~ /hotfix.*/
+image:
+  type: CodeMine
+  path: alpine:latest
+  resetEntryPoint: false
+  publicImage: false
+

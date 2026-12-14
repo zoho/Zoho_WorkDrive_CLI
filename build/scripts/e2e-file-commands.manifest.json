@@ -1,0 +1,40 @@
+{
+  "manifestVersion": 2,
+  "description": "Current generated command manifest for the live file E2E runner. Covers the generated files:*, comments:*, sharing:*, and links:* namespaces exercised by build/scripts/e2e-files.mjs.",
+  "e2eScript": "build/scripts/e2e-files.mjs",
+  "filesCommands": [
+    "files:create",
+    "files:upload",
+    "files:create-native",
+    "files:list",
+    "files:get",
+    "files:breadcrumbs",
+    "files:versions",
+    "files:comments",
+    "files:rename",
+    "files:move",
+    "files:download",
+    "files:trash",
+    "files:restore"
+  ],
+  "commentsCommands": [
+    "comments:create-comment",
+    "comments:get",
+    "comments:create-reply",
+    "comments:update:edit",
+    "comments:update:resolve",
+    "comments:update:reopen",
+    "comments:delete"
+  ],
+  "sharingCommands": [
+    "sharing:create:share-everyone",
+    "sharing:get",
+    "sharing:delete"
+  ],
+  "linksCommands": [
+    "links:create:custom-link",
+    "links:get",
+    "links:update-download",
+    "links:delete"
+  ]
+}

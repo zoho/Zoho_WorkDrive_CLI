@@ -1,0 +1,305 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Zoho WorkDrive Documentation",
+    "description": "WorkDrive API",
+    "license": {
+      "name": "Apache 2.0"
+    },
+    "version": "1.0"
+  },
+  "servers": [
+    {
+      "url": "https://www.zohoapis.com/workdrive"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Get Recent Changes"
+    }
+  ],
+  "paths": {
+    "/api/v1/changes": {
+      "get": {
+        "tags": [
+          "Get Recent Changes"
+        ],
+        "summary": "Get list of Recent Changes",
+        "description": "Returns the list of recent changes using the provided page token.",
+        "operationId": "Get_List_Of_Recent_Changes",
+        "parameters": [
+          {
+            "name": "page[next]",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Use the page token received from the above API"
+            },
+            "example": "{token}"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Changes"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "R008": {
+                    "summary": "Unauthorized access",
+                    "description": "R008"
+                  },
+                  "CHG003": {
+                    "summary": "Given page token was expired",
+                    "description": "CHG003"
+                  },
+                  "CHG004": {
+                    "summary": "Observation of alterations to the folder is not active",
+                    "description": "CHG004"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "iam-oauth2-schema": [
+              "WorkDrive.files.READ"
+            ]
+          }
+        ]
+      }
+    },
+    "/api/v1/changes/{resource_id}": {
+      "get": {
+        "tags": [
+          "Get Recent Changes"
+        ],
+        "summary": "Get Start Token",
+        "description": "This API is used to generate the starting point token, which is required to check the changes in the WorkDrive account. You can choose the time from the current time up to the last 31 days.",
+        "operationId": "Get_Start_Token",
+        "parameters": [
+          {
+            "name": "resource_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "The unique ID of My Folders, Team Folder, or any sub folder."
+            }
+          },
+          {
+            "name": "page[token]",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Set the token value as one of these: latest (to check changes from current time), milliseconds, date format (yyyy-mm-dd), or date-time format (yyyy-mm-dd hh:mm:ss).",
+              "example": "latest",
+              "enum": [
+                "latest",
+                "milliseconds",
+                "yyyy-mm-dd",
+                "yyyy-mm-dd hh:mm:ss"
+              ]
+            }
+          },
+          {
+            "name": "page[limit]",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "description": "Page limit refers to the total page results required in the API response. A single page contains 50 results (files and/or folders). Maximum value is 1000.",
+              "example": "200"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Changes"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "CHG001": {
+                    "summary": "Resource ID is invalid to track the delta changes",
+                    "description": "CHG001"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "CHG004": {
+                    "summary": "Observation of alterations to the folder is not active",
+                    "description": "CHG004"
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "CHG002": {
+                    "summary": "Given time is beyond limit",
+                    "description": "CHG002"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "iam-oauth2-schema": [
+              "WorkDrive.files.READ"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Changes": {
+        "type": "object",
+        "properties": {
+          "cursorLink": {
+            "$ref": "#/components/schemas/CursorLink"
+          },
+          "resourceId": {
+            "type": "string"
+          },
+          "token": {
+            "type": "string"
+          },
+          "expiresIn": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "resourceType": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "resourceName": {
+            "type": "string"
+          },
+          "changeTimeInMills": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "parentId": {
+            "type": "string"
+          },
+          "libraryId": {
+            "type": "string"
+          },
+          "actionType": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "actionCategory": {
+            "type": "string"
+          },
+          "eventId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "changeByZuid": {
+            "type": "string"
+          },
+          "move_info": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "shareInfo": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object"
+            }
+          },
+          "action": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "resourceGroup": {
+            "type": "string"
+          },
+          "changeBy": {
+            "type": "string"
+          },
+          "changeTime": {
+            "type": "string"
+          },
+          "isDeleted": {
+            "type": "boolean"
+          }
+        }
+      },
+      "CursorLink": {
+        "type": "object",
+        "properties": {
+          "cursor": {
+            "$ref": "#/components/schemas/Cursor"
+          }
+        }
+      },
+      "Cursor": {
+        "type": "object",
+        "properties": {
+          "hasNext": {
+            "type": "boolean"
+          },
+          "next": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "iam-oauth2-schema": {
+        "type": "oauth2",
+        "flows": {
+          "authorizationCode": {
+            "authorizationUrl": "https://accounts.zoho.com/oauth/v2/auth",
+            "tokenUrl": "https://accounts.zoho.com/oauth/v2/token",
+            "scopes": {
+              "WorkDrive.files.READ": "View details of files and folders."
+            }
+          }
+        }
+      }
+    }
+  }
+}

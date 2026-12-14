@@ -1,0 +1,851 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Zoho WorkDrive Documentation",
+    "description": "WorkDrive API",
+    "license": {
+      "name": "Apache 2.0"
+    },
+    "version": "1.0"
+  },
+  "servers": [
+    {
+      "url": "https://www.zohoapis.com/workdrive"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Groups"
+    }
+  ],
+  "paths": {
+    "/api/v1/groups/{group_id}/groupmembers": {
+      "get": {
+        "tags": [
+          "Groups"
+        ],
+        "summary": "Get List of Group Members",
+        "description": "Retrieves a list of all members in a specific group.",
+        "operationId": "Get_Group_Members",
+        "parameters": [
+          {
+            "name": "group_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Unique ID of the group"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved group members",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GroupMembers"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "R008": {
+                    "summary": "Unauthorized access",
+                    "description": "R008"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "F000": {
+                    "summary": "General exception",
+                    "description": "F000"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "iam-oauth2-schema": [
+              "WorkDrive.groups.READ"
+            ]
+          }
+        ]
+      }
+    },
+    "/api/v1/groups/{group_id}": {
+      "get": {
+        "tags": [
+          "Groups"
+        ],
+        "summary": "Get Group Info",
+        "description": "Retrieves detailed information about a specific group.",
+        "operationId": "Get_Group_Info",
+        "parameters": [
+          {
+            "name": "group_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Unique ID of the group"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved group info",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Groups"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "R008": {
+                    "summary": "Unauthorized access",
+                    "description": "R008"
+                  },
+                  "U001": {
+                    "summary": "User not logged in. Please Log in",
+                    "description": "U001"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "F000": {
+                    "summary": "General exception",
+                    "description": "F000"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "iam-oauth2-schema": [
+              "WorkDrive.groups.READ"
+            ]
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "Groups"
+        ],
+        "summary": "Delete Group",
+        "description": "Deletes a group and removes all associated members.",
+        "operationId": "Delete_Group",
+        "parameters": [
+          {
+            "name": "group_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Unique ID of the group"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Group deleted successfully"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "R702": {
+                    "summary": "Error while deleting group",
+                    "description": "R702"
+                  },
+                  "F000": {
+                    "summary": "General exception",
+                    "description": "F000"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "iam-oauth2-schema": [
+              "WorkDrive.groups.DELETE"
+            ]
+          }
+        ]
+      },
+      "patch": {
+        "tags": [
+          "Groups"
+        ],
+        "summary": "Update Groups",
+        "description": "Supports Rename Group and Update Group Description",
+        "operationId": "Update_Groups",
+        "parameters": [
+          {
+            "name": "group_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Unique ID of the group"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/vnd.api+json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "data": {
+                        "title": "Rename Group",
+                        "required": [
+                          "type"
+                        ],
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "description": "The JSON:API resource type. Always \"groups\".",
+                            "enum": [
+                              "groups"
+                            ]
+                          },
+                          "attributes": {
+                            "type": "object",
+                            "properties": {
+                              "name": {
+                                "type": "string",
+                                "description": "New name of the group",
+                                "example": "Managers - Engg"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "example": {
+                      "data": {
+                        "type": "groups",
+                        "attributes": {
+                          "name": "Managers - Engg"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "data": {
+                        "title": "Update Group Description",
+                        "required": [
+                          "type"
+                        ],
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "description": "The JSON:API resource type. Always \"groups\".",
+                            "enum": [
+                              "groups"
+                            ]
+                          },
+                          "attributes": {
+                            "type": "object",
+                            "properties": {
+                              "description": {
+                                "type": "string",
+                                "description": "Brief description of the group",
+                                "example": "Engineering managers group"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "example": {
+                      "data": {
+                        "type": "groups",
+                        "attributes": {
+                          "description": "Engineering managers group"
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Group renamed successfully",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Groups"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "A001": {
+                    "summary": "Invalid action type passed",
+                    "description": "A001"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "R002": {
+                    "summary": "Folder with same name exists in the workspace. Please use a different name",
+                    "description": "R002"
+                  },
+                  "F000": {
+                    "summary": "General exception",
+                    "description": "F000"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "iam-oauth2-schema": [
+              "WorkDrive.groups.UPDATE"
+            ]
+          }
+        ]
+      }
+    },
+    "/api/v1/groups": {
+      "post": {
+        "tags": [
+          "Groups"
+        ],
+        "summary": "Create Group",
+        "description": "Creates a new group within the specified team or organization.",
+        "operationId": "Create_Group",
+        "requestBody": {
+          "content": {
+            "application/vnd.api+json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "title": "Create Group",
+                    "required": [
+                      "type"
+                    ],
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "description": "The JSON:API resource type. Always \"groups\".",
+                        "enum": [
+                          "groups"
+                        ]
+                      },
+                      "attributes": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string",
+                            "description": "Name of the group",
+                            "example": "Employees"
+                          },
+                          "parent_id": {
+                            "type": "string",
+                            "description": "Unique ID of the team",
+                            "example": "ly9zmae16b43c258f458a9a57ac02c4f8d763"
+                          },
+                          "description": {
+                            "type": "string",
+                            "description": "Detailed overview of the group",
+                            "example": "Groups for employees"
+                          },
+                          "type": {
+                            "type": "integer",
+                            "description": "Type of the group: 1 - WorkDrive Group, 2 - ZohoOne Group",
+                            "example": "1"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "data": {
+                    "type": "groups",
+                    "attributes": {
+                      "name": "Employees",
+                      "parent_id": "ly9zmae16b43c258f458a9a57ac02c4f8d763",
+                      "description": "Groups for employees",
+                      "type": "1"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Group created successfully",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Groups"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "A001": {
+                    "summary": "Invalid action type passed",
+                    "description": "A001"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "I007": {
+                    "summary": "Unauthorized App",
+                    "description": "I007"
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "R701": {
+                    "summary": "Group with same name exists in your team. Please use a different name",
+                    "description": "R701"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "I026": {
+                    "summary": "Invalid resource type",
+                    "description": "I026"
+                  },
+                  "F000": {
+                    "summary": "General exception",
+                    "description": "F000"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "iam-oauth2-schema": [
+              "WorkDrive.groups.CREATE"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Groups": {
+        "type": "object",
+        "properties": {
+          "cursorLink": {
+            "$ref": "#/components/schemas/CursorLink"
+          },
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "parent_id": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "type": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "owner": {
+            "type": "string"
+          },
+          "created_time": {
+            "type": "string"
+          },
+          "modified_time": {
+            "type": "string"
+          },
+          "created_by": {
+            "type": "string"
+          },
+          "modified_by": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "roleId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "members_count": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "groupmembers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GroupMembers"
+            }
+          },
+          "capabilities": {
+            "$ref": "#/components/schemas/Capabilities"
+          },
+          "avatar_url": {
+            "type": "string"
+          }
+        }
+      },
+      "CursorLink": {
+        "type": "object",
+        "properties": {
+          "cursor": {
+            "$ref": "#/components/schemas/Cursor"
+          }
+        }
+      },
+      "Capabilities": {
+        "type": "object",
+        "properties": {
+          "canRead": {
+            "type": "boolean"
+          },
+          "canFavourite": {
+            "type": "boolean"
+          },
+          "canShare": {
+            "type": "boolean"
+          },
+          "canRemoveShare": {
+            "type": "boolean"
+          },
+          "canDelete": {
+            "type": "boolean"
+          },
+          "canEdit": {
+            "type": "boolean"
+          },
+          "canManage": {
+            "type": "boolean"
+          },
+          "canPartialRead": {
+            "type": "boolean"
+          },
+          "canCreateFiles": {
+            "type": "boolean"
+          },
+          "canUploadFiles": {
+            "type": "boolean"
+          },
+          "canTrash": {
+            "type": "boolean"
+          },
+          "canRename": {
+            "type": "boolean"
+          },
+          "canRestore": {
+            "type": "boolean"
+          },
+          "canCopy": {
+            "type": "boolean"
+          },
+          "canMove": {
+            "type": "boolean"
+          },
+          "canZip": {
+            "type": "boolean"
+          },
+          "canDownload": {
+            "type": "boolean"
+          },
+          "canEmailattach": {
+            "type": "boolean"
+          },
+          "canPublish": {
+            "type": "boolean"
+          },
+          "canCreateTask": {
+            "type": "boolean"
+          },
+          "canShareSupport": {
+            "type": "boolean"
+          },
+          "canLabel": {
+            "type": "boolean"
+          },
+          "canDelistFile": {
+            "type": "boolean"
+          },
+          "canAssociateDataTemplate": {
+            "type": "boolean"
+          },
+          "canMandateDataTemplate": {
+            "type": "boolean"
+          },
+          "canFavorite": {
+            "type": "boolean"
+          },
+          "canCustomize": {
+            "type": "boolean"
+          },
+          "canConfigureWorkflow": {
+            "type": "boolean"
+          },
+          "canAbortWorkflow": {
+            "type": "boolean"
+          },
+          "canShowActivity": {
+            "type": "boolean"
+          },
+          "canShowAccessStats": {
+            "type": "boolean"
+          },
+          "canShowActiveWorkflowInstance": {
+            "type": "boolean"
+          },
+          "canShowWorkflowBlueprint": {
+            "type": "boolean"
+          },
+          "canCheckout": {
+            "type": "boolean"
+          },
+          "canCancelCheckout": {
+            "type": "boolean"
+          },
+          "canDiscardCheckout": {
+            "type": "boolean"
+          },
+          "canCheckin": {
+            "type": "boolean"
+          },
+          "canReadComment": {
+            "type": "boolean"
+          },
+          "canCreateComment": {
+            "type": "boolean"
+          },
+          "canDeleteComment": {
+            "type": "boolean"
+          },
+          "canEditComment": {
+            "type": "boolean"
+          },
+          "canReplytoComment": {
+            "type": "boolean"
+          },
+          "canResolveComment": {
+            "type": "boolean"
+          },
+          "canMarkAsFinal": {
+            "type": "boolean"
+          },
+          "canTrashFiles": {
+            "type": "boolean"
+          },
+          "canShareFiles": {
+            "type": "boolean"
+          },
+          "canLeave": {
+            "type": "boolean"
+          },
+          "canAddMembers": {
+            "type": "boolean"
+          },
+          "canJoin": {
+            "type": "boolean"
+          },
+          "canCreateGroup": {
+            "type": "boolean"
+          },
+          "canAccessMyfolder": {
+            "type": "boolean"
+          },
+          "canHaveOrgTemplates": {
+            "type": "boolean"
+          },
+          "canSync": {
+            "type": "boolean"
+          },
+          "canDiassociate": {
+            "type": "boolean"
+          },
+          "canSnooze": {
+            "type": "boolean"
+          },
+          "canOpenWithAddons": {
+            "type": "boolean"
+          },
+          "hasAppPermissionAlone": {
+            "type": "boolean"
+          }
+        }
+      },
+      "GroupMembers": {
+        "type": "object",
+        "properties": {
+          "cursorLink": {
+            "$ref": "#/components/schemas/CursorLink"
+          },
+          "id": {
+            "type": "string"
+          },
+          "member_id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "member_zuid": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "group_id": {
+            "type": "string"
+          },
+          "role_id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "groupsid": {
+            "type": "string"
+          },
+          "display_name": {
+            "type": "string"
+          },
+          "added_by": {
+            "type": "string"
+          },
+          "added_time": {
+            "type": "string"
+          },
+          "email_id": {
+            "type": "string"
+          },
+          "capabilities": {
+            "$ref": "#/components/schemas/Capabilities"
+          },
+          "avatar_url": {
+            "type": "string"
+          },
+          "modified_time": {
+            "type": "string"
+          },
+          "modified_by": {
+            "type": "string"
+          }
+        }
+      },
+      "Cursor": {
+        "type": "object",
+        "properties": {
+          "hasNext": {
+            "type": "boolean"
+          },
+          "next": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "iam-oauth2-schema": {
+        "type": "oauth2",
+        "flows": {
+          "authorizationCode": {
+            "authorizationUrl": "https://accounts.zoho.com/oauth/v2/auth",
+            "tokenUrl": "https://accounts.zoho.com/oauth/v2/token",
+            "scopes": {
+              "WorkDrive.groups.READ": "View group details and its members.",
+              "WorkDrive.groups.CREATE": "Create groups.",
+              "WorkDrive.groups.UPDATE": "Update group details and its members.",
+              "WorkDrive.groups.DELETE": "Delete group and remove its members."
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1067 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Zoho WorkDrive Documentation",
+    "description": "WorkDrive API",
+    "license": {
+      "name": "Apache 2.0"
+    },
+    "version": "1.0"
+  },
+  "servers": [
+    {
+      "url": "https://www.zohoapis.com/workdrive"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Chunk Upload"
+    }
+  ],
+  "paths": {
+    "/workdrive-api/v1/stream/upload": {
+      "post": {
+        "tags": [
+          "Chunk Upload"
+        ],
+        "summary": "Large File Upload as Chunks",
+        "description": "Once the upload session is created, upload chunks in sequential order. Each upload validates session status, content length, and content range, and returns status with next chunk details.",
+        "operationId": "Chunk_File_Upload",
+        "parameters": [
+          {
+            "name": "upload-id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Upload ID from the Create Session API."
+            }
+          },
+          {
+            "name": "Content-Range",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Uploading chunk byte range. Format: bytes <start range>-<end range>/<file-size>.",
+              "example": "bytes 0-67108863/114120772"
+            }
+          },
+          {
+            "name": "x-streammode",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Upload content transfer mode type. Possible values: 1 (stream mode - supported with this API).",
+              "example": "1",
+              "enum": [
+                "1"
+              ]
+            }
+          },
+          {
+            "name": "Content-Length",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "The Content-Length header indicates the size of the message body, in bytes, sent to the recipient.",
+              "example": "67108864"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UDServerHandler"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "D9236": {
+                    "summary": "File extension is on the blocked list",
+                    "description": "D9236"
+                  },
+                  "D9237": {
+                    "summary": "File extension not in org-allowed list",
+                    "description": "D9237"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "D9202": {
+                    "summary": "File size exceeds the allowed limit",
+                    "description": "D9202"
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "D9218": {
+                    "summary": "Duplicate filename with no override",
+                    "description": "D9218"
+                  }
+                }
+              }
+            }
+          },
+          "412": {
+            "description": "Precondition Failed",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "D9244": {
+                    "summary": "Camera upload device folder not found",
+                    "description": "D9244"
+                  },
+                  "D9233": {
+                    "summary": "Chunk uploaded out of sequence",
+                    "description": "D9233"
+                  },
+                  "D9245": {
+                    "summary": "Invalid camera upload device folder",
+                    "description": "D9245"
+                  },
+                  "D9235": {
+                    "summary": "Chunk MD5 checksum does not match",
+                    "description": "D9235"
+                  },
+                  "D9238": {
+                    "summary": "Same chunk uploaded more than once",
+                    "description": "D9238"
+                  }
+                }
+              }
+            }
+          },
+          "417": {
+            "description": "Expectation Failed",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "D9231": {
+                    "summary": "Upload partially completed",
+                    "description": "D9231"
+                  },
+                  "D9222": {
+                    "summary": "MyFolder storage restricted",
+                    "description": "D9222"
+                  },
+                  "D9201": {
+                    "summary": "No file content found",
+                    "description": "D9201"
+                  },
+                  "D9223": {
+                    "summary": "Team folder library storage limit exceeded",
+                    "description": "D9223"
+                  },
+                  "D9214": {
+                    "summary": "Bad input - missing folder/resource ID",
+                    "description": "D9214"
+                  },
+                  "D9219": {
+                    "summary": "Permission denied",
+                    "description": "D9219"
+                  }
+                }
+              }
+            }
+          },
+          "423": {
+            "description": "Locked",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "D9220": {
+                    "summary": "File locked by another user",
+                    "description": "D9220"
+                  }
+                }
+              }
+            }
+          },
+          "507": {
+            "description": "Insufficient Storage",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "D9211": {
+                    "summary": "Org storage quota exceeded",
+                    "description": "D9211"
+                  }
+                }
+              }
+            }
+          },
+          "509": {
+            "description": "Bandwidth Limit Exceeded",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "D9221": {
+                    "summary": "MyFolder storage quota exceeded",
+                    "description": "D9221"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "iam-oauth2-schema": [
+              "WorkDrive.files.CREATE",
+              "ZohoFiles.files.CREATE"
+            ]
+          }
+        ],
+        "servers": [
+          {
+            "url": "https://upload.zoho.com",
+            "variables": {}
+          }
+        ]
+      }
+    },
+    "/api/v1/uploadsession": {
+      "get": {
+        "tags": [
+          "Chunk Upload"
+        ],
+        "summary": "Upload Session Progress",
+        "description": "Returns the progress details of an ongoing chunk upload session.",
+        "operationId": "Chunk_Upload_Status",
+        "parameters": [
+          {
+            "name": "upload_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Upload ID from the Create Session API"
+            },
+            "example": "{Upload_ID_from_the_Create_Session_API}"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/UploadSession"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "iam-oauth2-schema": [
+              "WorkDrive.files.READ"
+            ]
+          }
+        ]
+      }
+    },
+    "/api/v1/uploadsession/create": {
+      "post": {
+        "tags": [
+          "Chunk Upload"
+        ],
+        "summary": "Create Session (Normal Upload)",
+        "description": "Creates a chunk upload session for uploading a new file.",
+        "operationId": "Chunk_Upload_Create_Session",
+        "parameters": [
+          {
+            "name": "size",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Size of the file in bytes"
+            },
+            "example": "{size_of_the_file}"
+          },
+          {
+            "name": "file_name",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Name of the uploading file"
+            },
+            "example": "{name_of_the_file}"
+          },
+          {
+            "name": "parent_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Parent folder ID in which file will be uploaded."
+            },
+            "example": "{parent_id}"
+          },
+          {
+            "name": "name_conflict",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "description": "If the same name exists (default option is fail). Allowed values: fail - API will return a failure response; rename - file will be uploaded with a new name; update - file will be uploaded as a top version on an existing file.",
+              "example": "fail",
+              "enum": [
+                "fail",
+                "rename",
+                "update"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/UploadSession"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "402": {
+            "description": "Payment Required"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "409": {
+            "description": "Conflict"
+          },
+          "423": {
+            "description": "Locked"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "507": {
+            "description": "Insufficient Storage"
+          },
+          "509": {
+            "description": "Bandwidth Limit Exceeded"
+          }
+        },
+        "security": [
+          {
+            "iam-oauth2-schema": [
+              "WorkDrive.files.CREATE"
+            ]
+          }
+        ]
+      }
+    },
+    "/api/v1/uploadsession/{resource_id}/commit": {
+      "post": {
+        "tags": [
+          "Chunk Upload"
+        ],
+        "summary": "Commit Session for Revision Upload",
+        "description": "During revision upload, after uploading a new version of an existing file, this API is used to finish uploading the chunks and complete the created session.",
+        "operationId": "Chunk_Revision_Upload_Commit_Session",
+        "parameters": [
+          {
+            "name": "resource_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Unique id of the resource."
+            }
+          },
+          {
+            "name": "upload_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Upload ID from Create session API."
+            },
+            "example": "{upload_id}"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/UploadSession"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "412": {
+            "description": "Precondition Failed"
+          }
+        },
+        "security": [
+          {
+            "iam-oauth2-schema": [
+              "WorkDrive.files.UPDATE"
+            ]
+          }
+        ]
+      }
+    },
+    "/api/v1/uploadsession/{resource_id}/create": {
+      "post": {
+        "tags": [
+          "Chunk Upload"
+        ],
+        "summary": "Create Session for Revision Upload",
+        "description": "This API is used to upload a file as the top version to an existing file in your WorkDrive account.",
+        "operationId": "Chunk_Revision_Upload_Create_Session",
+        "parameters": [
+          {
+            "name": "resource_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Unique id of the resource"
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Size of the file in bytes"
+            },
+            "example": "{size_of_the_file}"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/UploadSession"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "402": {
+            "description": "Payment Required"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "507": {
+            "description": "Insufficient Storage"
+          },
+          "509": {
+            "description": "Bandwidth Limit Exceeded"
+          }
+        },
+        "security": [
+          {
+            "iam-oauth2-schema": [
+              "WorkDrive.files.UPDATE"
+            ]
+          }
+        ]
+      }
+    },
+    "/api/v1/uploadsession/commit": {
+      "post": {
+        "tags": [
+          "Chunk Upload"
+        ],
+        "summary": "Commit Session (Normal Upload)",
+        "description": "Once all chunks are uploaded, this API completes the session and creates/updates the file after validating session activity, expiry, storage limits, and file permissions.",
+        "operationId": "Chunk_Upload_Commit_Session",
+        "parameters": [
+          {
+            "name": "upload_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Upload ID from the Create Session API."
+            },
+            "example": "{upload_id}"
+          },
+          {
+            "name": "parent_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Parent folder ID in which the file will be uploaded."
+            },
+            "example": "{parent_id}"
+          },
+          {
+            "name": "file_name",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "description": "Name of the uploading file",
+              "example": "{name_of_the_file}"
+            }
+          },
+          {
+            "name": "name_conflict",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "description": "If the same name exists (default option is fail).",
+              "example": "fail",
+              "enum": [
+                "fail",
+                "rename",
+                "update"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/UploadSession"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "412": {
+            "description": "Precondition Failed"
+          }
+        },
+        "security": [
+          {
+            "iam-oauth2-schema": [
+              "WorkDrive.files.CREATE"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "EnumerationServlet": {
+        "type": "object"
+      },
+      "UDServerHandler": {
+        "type": "object",
+        "properties": {
+          "initParameterNames": {
+            "$ref": "#/components/schemas/EnumerationString"
+          },
+          "servletConfig": {
+            "$ref": "#/components/schemas/ServletConfig"
+          },
+          "servletInfo": {
+            "type": "string"
+          },
+          "servletContext": {
+            "$ref": "#/components/schemas/ServletContext"
+          },
+          "servletName": {
+            "type": "string"
+          }
+        }
+      },
+      "ServletConfig": {
+        "type": "object",
+        "properties": {
+          "initParameterNames": {
+            "$ref": "#/components/schemas/EnumerationString"
+          },
+          "servletContext": {
+            "$ref": "#/components/schemas/ServletContext"
+          },
+          "servletName": {
+            "type": "string"
+          }
+        }
+      },
+      "UploadSession": {
+        "type": "object",
+        "properties": {
+          "initParameterNames": {
+            "$ref": "#/components/schemas/EnumerationString"
+          },
+          "servletConfig": {
+            "$ref": "#/components/schemas/ServletConfig"
+          },
+          "servletInfo": {
+            "type": "string"
+          },
+          "servletContext": {
+            "$ref": "#/components/schemas/ServletContext"
+          },
+          "servletName": {
+            "type": "string"
+          }
+        }
+      },
+      "Annotation": {
+        "type": "object"
+      },
+      "JspPropertyGroupDescriptor": {
+        "type": "object",
+        "properties": {
+          "buffer": {
+            "type": "string"
+          },
+          "isXml": {
+            "type": "string"
+          },
+          "elIgnored": {
+            "type": "string"
+          },
+          "pageEncoding": {
+            "type": "string"
+          },
+          "scriptingInvalid": {
+            "type": "string"
+          },
+          "includePreludes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "includeCodas": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "defaultContentType": {
+            "type": "string"
+          },
+          "urlPatterns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "errorOnUndeclaredNamespace": {
+            "type": "string"
+          },
+          "deferredSyntaxAllowedAsLiteral": {
+            "type": "string"
+          },
+          "trimDirectiveWhitespaces": {
+            "type": "string"
+          }
+        }
+      },
+      "ModuleDescriptor": {
+        "type": "object",
+        "properties": {
+          "open": {
+            "type": "boolean"
+          },
+          "automatic": {
+            "type": "boolean"
+          }
+        }
+      },
+      "ServletRegistration": {
+        "type": "object",
+        "properties": {
+          "runAsRole": {
+            "type": "string"
+          },
+          "mappings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "name": {
+            "type": "string"
+          },
+          "className": {
+            "type": "string"
+          },
+          "initParameters": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "TaglibDescriptor": {
+        "type": "object",
+        "properties": {
+          "taglibURI": {
+            "type": "string"
+          },
+          "taglibLocation": {
+            "type": "string"
+          }
+        }
+      },
+      "ServletContext": {
+        "type": "object",
+        "properties": {
+          "majorVersion": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "minorVersion": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "classLoader": {
+            "$ref": "#/components/schemas/ClassLoader"
+          },
+          "servlets": {
+            "$ref": "#/components/schemas/EnumerationServlet"
+          },
+          "initParameterNames": {
+            "$ref": "#/components/schemas/EnumerationString"
+          },
+          "servletContextName": {
+            "type": "string"
+          },
+          "servletRegistrations": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/ServletRegistration"
+            }
+          },
+          "filterRegistrations": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/FilterRegistration"
+            }
+          },
+          "sessionCookieConfig": {
+            "$ref": "#/components/schemas/SessionCookieConfig"
+          },
+          "virtualServerName": {
+            "type": "string"
+          },
+          "contextPath": {
+            "type": "string"
+          },
+          "attributeNames": {
+            "$ref": "#/components/schemas/EnumerationString"
+          },
+          "servletNames": {
+            "$ref": "#/components/schemas/EnumerationString"
+          },
+          "effectiveMajorVersion": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "effectiveMinorVersion": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "sessionTimeout": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "jspConfigDescriptor": {
+            "$ref": "#/components/schemas/JspConfigDescriptor"
+          },
+          "serverInfo": {
+            "type": "string"
+          },
+          "defaultSessionTrackingModes": {
+            "uniqueItems": true,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "COOKIE",
+                "URL",
+                "SSL"
+              ]
+            }
+          },
+          "effectiveSessionTrackingModes": {
+            "uniqueItems": true,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "COOKIE",
+                "URL",
+                "SSL"
+              ]
+            }
+          },
+          "requestCharacterEncoding": {
+            "type": "string"
+          },
+          "responseCharacterEncoding": {
+            "type": "string"
+          }
+        }
+      },
+      "ClassLoader": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "registeredAsParallelCapable": {
+            "type": "boolean"
+          },
+          "parent": {
+            "$ref": "#/components/schemas/ClassLoader"
+          },
+          "unnamedModule": {
+            "$ref": "#/components/schemas/Module"
+          },
+          "definedPackages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Package"
+            }
+          }
+        }
+      },
+      "SessionCookieConfig": {
+        "type": "object",
+        "properties": {
+          "comment": {
+            "type": "string"
+          },
+          "domain": {
+            "type": "string"
+          },
+          "maxAge": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "name": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "httpOnly": {
+            "type": "boolean"
+          },
+          "secure": {
+            "type": "boolean"
+          }
+        }
+      },
+      "JspConfigDescriptor": {
+        "type": "object",
+        "properties": {
+          "taglibs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TaglibDescriptor"
+            }
+          },
+          "jspPropertyGroups": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/JspPropertyGroupDescriptor"
+            }
+          }
+        }
+      },
+      "Package": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "specificationTitle": {
+            "type": "string"
+          },
+          "specificationVersion": {
+            "type": "string"
+          },
+          "specificationVendor": {
+            "type": "string"
+          },
+          "implementationTitle": {
+            "type": "string"
+          },
+          "implementationVersion": {
+            "type": "string"
+          },
+          "implementationVendor": {
+            "type": "string"
+          },
+          "annotations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Annotation"
+            }
+          },
+          "declaredAnnotations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Annotation"
+            }
+          },
+          "sealed": {
+            "type": "boolean"
+          }
+        }
+      },
+      "ModuleLayer": {
+        "type": "object"
+      },
+      "EnumerationString": {
+        "type": "object"
+      },
+      "Module": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "classLoader": {
+            "$ref": "#/components/schemas/ClassLoader"
+          },
+          "descriptor": {
+            "$ref": "#/components/schemas/ModuleDescriptor"
+          },
+          "named": {
+            "type": "boolean"
+          },
+          "annotations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Annotation"
+            }
+          },
+          "declaredAnnotations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Annotation"
+            }
+          },
+          "packages": {
+            "uniqueItems": true,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "layer": {
+            "$ref": "#/components/schemas/ModuleLayer"
+          }
+        }
+      },
+      "FilterRegistration": {
+        "type": "object",
+        "properties": {
+          "servletNameMappings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "urlPatternMappings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "name": {
+            "type": "string"
+          },
+          "className": {
+            "type": "string"
+          },
+          "initParameters": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "iam-oauth2-schema": {
+        "type": "oauth2",
+        "flows": {
+          "authorizationCode": {
+            "authorizationUrl": "https://accounts.zoho.com/oauth/v2/auth",
+            "tokenUrl": "https://accounts.zoho.com/oauth/v2/token",
+            "scopes": {
+              "WorkDrive.files.READ": "View details of files and folders.",
+              "WorkDrive.files.CREATE": "Create files and folders. Create external links, and add comments, labels and data templates.",
+              "ZohoFiles.files.CREATE": "To upload under zoho services",
+              "WorkDrive.files.UPDATE": "Update file details, comments, external share links, and associated labels and data templates."
+            }
+          }
+        }
+      }
+    }
+  }
+}

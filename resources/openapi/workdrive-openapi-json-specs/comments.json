@@ -1,0 +1,1076 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Zoho WorkDrive Documentation",
+    "description": "WorkDrive API",
+    "license": {
+      "name": "Apache 2.0"
+    },
+    "version": "1.0"
+  },
+  "servers": [
+    {
+      "url": "https://www.zohoapis.com/workdrive"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Comments"
+    }
+  ],
+  "paths": {
+    "/api/v1/comments/{comment_id}": {
+      "get": {
+        "tags": [
+          "Comments"
+        ],
+        "summary": "Get Comment Info",
+        "description": "Retrieves detailed information about a specific comment.",
+        "operationId": "Get_Comment_Info",
+        "parameters": [
+          {
+            "name": "comment_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Unique ID of the comment"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved comment information",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Comment"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "U010": {
+                    "summary": "User not a part of this zsoid",
+                    "description": "U010"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "R008": {
+                    "summary": "Unauthorized access",
+                    "description": "R008"
+                  },
+                  "R958": {
+                    "summary": "OTP is required for this request",
+                    "description": "R958"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "C003": {
+                    "summary": "Given comment id is invalid or doesn't exist",
+                    "description": "C003"
+                  }
+                }
+              }
+            }
+          },
+          "417": {
+            "description": "Expectation Failed",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "R901": {
+                    "summary": "Password protect document requires password",
+                    "description": "R901"
+                  },
+                  "R902": {
+                    "summary": "Link requires user to submit data",
+                    "description": "R902"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "R017": {
+                    "summary": "Current plan does not support to perform this API",
+                    "description": "R017"
+                  },
+                  "F7003": {
+                    "summary": "Invalid OAuth token",
+                    "description": "F7003"
+                  },
+                  "F000": {
+                    "summary": "General exception",
+                    "description": "F000"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "iam-oauth2-schema": [
+              "WorkDrive.comments.READ"
+            ]
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "Comments"
+        ],
+        "summary": "Delete Comment",
+        "description": "Deletes an existing comment or reply.",
+        "operationId": "Delete_Comment",
+        "parameters": [
+          {
+            "name": "comment_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Unique ID of the comment"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Comment deleted successfully"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "U010": {
+                    "summary": "User not a part of this zsoid",
+                    "description": "U010"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "R008": {
+                    "summary": "Unauthorized access",
+                    "description": "R008"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "C003": {
+                    "summary": "Given comment id is invalid or doesn't exist",
+                    "description": "C003"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "R017": {
+                    "summary": "Current plan does not support to perform this API",
+                    "description": "R017"
+                  },
+                  "F7003": {
+                    "summary": "Invalid OAuth token",
+                    "description": "F7003"
+                  },
+                  "F000": {
+                    "summary": "General exception",
+                    "description": "F000"
+                  },
+                  "I029": {
+                    "summary": "Requested resource not available in installed team",
+                    "description": "I029"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "iam-oauth2-schema": [
+              "WorkDrive.comments.DELETE"
+            ]
+          }
+        ]
+      },
+      "patch": {
+        "tags": [
+          "Comments"
+        ],
+        "summary": "Update Comments",
+        "description": "Supports Resolve Comment, Edit Comment and Reopen Comment",
+        "operationId": "Update_Comments",
+        "parameters": [
+          {
+            "name": "comment_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Unique ID of the comment"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/vnd.api+json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "data": {
+                        "title": "Resolve Comment",
+                        "required": [
+                          "type"
+                        ],
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "description": "The JSON:API resource type. Always \"comments\".",
+                            "enum": [
+                              "comments"
+                            ]
+                          },
+                          "attributes": {
+                            "type": "object",
+                            "properties": {
+                              "resolved": {
+                                "type": "boolean",
+                                "description": "Set to \"true\" to resolve the comment",
+                                "example": "true"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "example": {
+                      "data": {
+                        "type": "comments",
+                        "attributes": {
+                          "resolved": true
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "data": {
+                        "title": "Edit Comment",
+                        "required": [
+                          "type"
+                        ],
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "description": "The JSON:API resource type. Always \"comments\".",
+                            "enum": [
+                              "comments"
+                            ]
+                          },
+                          "attributes": {
+                            "type": "object",
+                            "properties": {
+                              "comment_html": {
+                                "type": "string",
+                                "description": "Updated comment text",
+                                "example": "Fine"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "example": {
+                      "data": {
+                        "type": "comments",
+                        "attributes": {
+                          "comment_html": "Fine"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "data": {
+                        "title": "Reopen Comment",
+                        "required": [
+                          "type"
+                        ],
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "description": "The JSON:API resource type. Always \"comments\".",
+                            "enum": [
+                              "comments"
+                            ]
+                          },
+                          "attributes": {
+                            "type": "object",
+                            "properties": {
+                              "resolved": {
+                                "type": "boolean",
+                                "description": "Set to \"false\" to reopen the comment",
+                                "example": "false"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "example": {
+                      "data": {
+                        "type": "comments",
+                        "attributes": {
+                          "resolved": false
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Comment resolved successfully",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Comment"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "U010": {
+                    "summary": "User not a part of this zsoid",
+                    "description": "U010"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "R008": {
+                    "summary": "Unauthorized access",
+                    "description": "R008"
+                  },
+                  "U043": {
+                    "summary": "Invalid ZUID",
+                    "description": "U043"
+                  },
+                  "A001": {
+                    "summary": "Invalid action type passed",
+                    "description": "A001"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "C003": {
+                    "summary": "Given comment id is invalid or doesn't exist",
+                    "description": "C003"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "R017": {
+                    "summary": "Current plan does not support to perform this API",
+                    "description": "R017"
+                  },
+                  "F7003": {
+                    "summary": "Invalid OAuth token",
+                    "description": "F7003"
+                  },
+                  "F000": {
+                    "summary": "General exception",
+                    "description": "F000"
+                  },
+                  "I029": {
+                    "summary": "Requested resource not available in installed team",
+                    "description": "I029"
+                  },
+                  "C005": {
+                    "summary": "Comment has unauthorized mentions",
+                    "description": "C005"
+                  },
+                  "C004": {
+                    "summary": "Comment has unauthorized mentions",
+                    "description": "C004"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "iam-oauth2-schema": [
+              "WorkDrive.comments.UPDATE"
+            ]
+          }
+        ]
+      }
+    },
+    "/api/v1/comments": {
+      "post": {
+        "tags": [
+          "Comments"
+        ],
+        "summary": "Create Comments",
+        "description": "Supports Create Reply and Create Comment",
+        "operationId": "Create_Comments",
+        "requestBody": {
+          "content": {
+            "application/vnd.api+json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "data": {
+                        "title": "Create Reply",
+                        "required": [
+                          "type"
+                        ],
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "description": "The JSON:API resource type. Always \"comments\".",
+                            "enum": [
+                              "comments"
+                            ]
+                          },
+                          "attributes": {
+                            "type": "object",
+                            "properties": {
+                              "resource_id": {
+                                "type": "string",
+                                "description": "Unique ID of the file",
+                                "example": "ly9zm850678101cec4b0698777ab4534a3002"
+                              },
+                              "comment_html": {
+                                "type": "string",
+                                "description": "Reply text to add",
+                                "example": "Fine"
+                              },
+                              "parent_comment_id": {
+                                "type": "string",
+                                "description": "Unique ID of the comment to reply to",
+                                "example": "ly9zm850678101cec4b0698777ab4534a3002-2774428000000002063"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "example": {
+                      "data": {
+                        "type": "comments",
+                        "attributes": {
+                          "resource_id": "ly9zm850678101cec4b0698777ab4534a3002",
+                          "comment_html": "Fine",
+                          "parent_comment_id": "ly9zm850678101cec4b0698777ab4534a3002-2774428000000002063"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "data": {
+                        "title": "Create Comment",
+                        "required": [
+                          "type"
+                        ],
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "description": "The JSON:API resource type. Always \"comments\".",
+                            "enum": [
+                              "comments"
+                            ]
+                          },
+                          "attributes": {
+                            "type": "object",
+                            "properties": {
+                              "resource_id": {
+                                "type": "string",
+                                "description": "Unique ID of the file",
+                                "example": "ly9zm850678101cec4b0698777ab4534a3002"
+                              },
+                              "comment_html": {
+                                "type": "string",
+                                "description": "Comment text to add",
+                                "example": "Fine"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "example": {
+                      "data": {
+                        "type": "comments",
+                        "attributes": {
+                          "resource_id": "ly9zm850678101cec4b0698777ab4534a3002",
+                          "comment_html": "Fine"
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Reply created successfully",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Comment"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "U010": {
+                    "summary": "User not a part of this zsoid",
+                    "description": "U010"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "C002": {
+                    "summary": "Users cannot add comments on a checked-out file",
+                    "description": "C002"
+                  },
+                  "R008": {
+                    "summary": "Unauthorized access",
+                    "description": "R008"
+                  },
+                  "U043": {
+                    "summary": "Invalid ZUID",
+                    "description": "U043"
+                  },
+                  "A001": {
+                    "summary": "Invalid action type passed",
+                    "description": "A001"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "R017": {
+                    "summary": "Current plan does not support to perform this API",
+                    "description": "R017"
+                  },
+                  "F7003": {
+                    "summary": "Invalid OAuth token",
+                    "description": "F7003"
+                  },
+                  "F000": {
+                    "summary": "General exception",
+                    "description": "F000"
+                  },
+                  "C005": {
+                    "summary": "Comment has restricted mentions",
+                    "description": "C005"
+                  },
+                  "C004": {
+                    "summary": "Comment has unauthorized mentions",
+                    "description": "C004"
+                  },
+                  "I029": {
+                    "summary": "Requested resource not available in installed team",
+                    "description": "I029"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "iam-oauth2-schema": [
+              "WorkDrive.comments.CREATE"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Comment": {
+        "type": "object",
+        "properties": {
+          "cursorLink": {
+            "$ref": "#/components/schemas/CursorLink"
+          },
+          "comment_id": {
+            "type": "string"
+          },
+          "resource_id": {
+            "type": "string"
+          },
+          "modified_time": {
+            "type": "string"
+          },
+          "comment_html": {
+            "type": "string"
+          },
+          "annotation_data": {
+            "$ref": "#/components/schemas/CommentAnnotationData"
+          },
+          "version": {
+            "type": "number",
+            "format": "double"
+          },
+          "resolved": {
+            "type": "boolean"
+          },
+          "top_version": {
+            "type": "boolean"
+          },
+          "created_time": {
+            "type": "string"
+          },
+          "commented_by": {
+            "type": "string"
+          },
+          "modified_by": {
+            "type": "string"
+          },
+          "modified_by_zuid": {
+            "type": "string"
+          },
+          "modified_email_id": {
+            "type": "string"
+          },
+          "translation": {
+            "$ref": "#/components/schemas/Translation"
+          },
+          "commented_by_zuid": {
+            "type": "string"
+          },
+          "created_time_in_millis": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "modified_time_in_millis": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "commented_email_id": {
+            "type": "string"
+          },
+          "contacts_url": {
+            "type": "string"
+          },
+          "parent_comment_id": {
+            "type": "string"
+          },
+          "edited": {
+            "type": "boolean"
+          },
+          "children": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Comment"
+            }
+          },
+          "capabilities": {
+            "$ref": "#/components/schemas/Capabilities"
+          },
+          "allow_noncollaborator_mentions": {
+            "type": "boolean"
+          }
+        }
+      },
+      "Translation": {
+        "type": "object",
+        "properties": {
+          "translationId": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "translatedText": {
+            "type": "string"
+          },
+          "targetLanguage": {
+            "type": "string"
+          },
+          "sourceLanguage": {
+            "type": "string"
+          },
+          "sourceLanguageCode": {
+            "type": "string"
+          },
+          "targetLanguageCode": {
+            "type": "string"
+          },
+          "translationService": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "orgId": {
+            "type": "string"
+          },
+          "sourceId": {
+            "type": "string"
+          }
+        }
+      },
+      "CommentAnnotationData": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "file_type": {
+            "type": "string"
+          },
+          "page": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "start_time": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "end_time": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "locations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CommentAnnotationLocation"
+            }
+          }
+        }
+      },
+      "CursorLink": {
+        "type": "object",
+        "properties": {
+          "cursor": {
+            "$ref": "#/components/schemas/Cursor"
+          }
+        }
+      },
+      "Capabilities": {
+        "type": "object",
+        "properties": {
+          "canRead": {
+            "type": "boolean"
+          },
+          "canFavourite": {
+            "type": "boolean"
+          },
+          "canShare": {
+            "type": "boolean"
+          },
+          "canRemoveShare": {
+            "type": "boolean"
+          },
+          "canDelete": {
+            "type": "boolean"
+          },
+          "canEdit": {
+            "type": "boolean"
+          },
+          "canManage": {
+            "type": "boolean"
+          },
+          "canPartialRead": {
+            "type": "boolean"
+          },
+          "canCreateFiles": {
+            "type": "boolean"
+          },
+          "canUploadFiles": {
+            "type": "boolean"
+          },
+          "canTrash": {
+            "type": "boolean"
+          },
+          "canRename": {
+            "type": "boolean"
+          },
+          "canRestore": {
+            "type": "boolean"
+          },
+          "canCopy": {
+            "type": "boolean"
+          },
+          "canMove": {
+            "type": "boolean"
+          },
+          "canZip": {
+            "type": "boolean"
+          },
+          "canDownload": {
+            "type": "boolean"
+          },
+          "canEmailattach": {
+            "type": "boolean"
+          },
+          "canPublish": {
+            "type": "boolean"
+          },
+          "canCreateTask": {
+            "type": "boolean"
+          },
+          "canShareSupport": {
+            "type": "boolean"
+          },
+          "canLabel": {
+            "type": "boolean"
+          },
+          "canDelistFile": {
+            "type": "boolean"
+          },
+          "canAssociateDataTemplate": {
+            "type": "boolean"
+          },
+          "canMandateDataTemplate": {
+            "type": "boolean"
+          },
+          "canFavorite": {
+            "type": "boolean"
+          },
+          "canCustomize": {
+            "type": "boolean"
+          },
+          "canConfigureWorkflow": {
+            "type": "boolean"
+          },
+          "canAbortWorkflow": {
+            "type": "boolean"
+          },
+          "canShowActivity": {
+            "type": "boolean"
+          },
+          "canShowAccessStats": {
+            "type": "boolean"
+          },
+          "canShowActiveWorkflowInstance": {
+            "type": "boolean"
+          },
+          "canShowWorkflowBlueprint": {
+            "type": "boolean"
+          },
+          "canCheckout": {
+            "type": "boolean"
+          },
+          "canCancelCheckout": {
+            "type": "boolean"
+          },
+          "canDiscardCheckout": {
+            "type": "boolean"
+          },
+          "canCheckin": {
+            "type": "boolean"
+          },
+          "canReadComment": {
+            "type": "boolean"
+          },
+          "canCreateComment": {
+            "type": "boolean"
+          },
+          "canDeleteComment": {
+            "type": "boolean"
+          },
+          "canEditComment": {
+            "type": "boolean"
+          },
+          "canReplytoComment": {
+            "type": "boolean"
+          },
+          "canResolveComment": {
+            "type": "boolean"
+          },
+          "canMarkAsFinal": {
+            "type": "boolean"
+          },
+          "canTrashFiles": {
+            "type": "boolean"
+          },
+          "canShareFiles": {
+            "type": "boolean"
+          },
+          "canLeave": {
+            "type": "boolean"
+          },
+          "canAddMembers": {
+            "type": "boolean"
+          },
+          "canJoin": {
+            "type": "boolean"
+          },
+          "canCreateGroup": {
+            "type": "boolean"
+          },
+          "canAccessMyfolder": {
+            "type": "boolean"
+          },
+          "canHaveOrgTemplates": {
+            "type": "boolean"
+          },
+          "canSync": {
+            "type": "boolean"
+          },
+          "canDiassociate": {
+            "type": "boolean"
+          },
+          "canSnooze": {
+            "type": "boolean"
+          },
+          "canOpenWithAddons": {
+            "type": "boolean"
+          },
+          "hasAppPermissionAlone": {
+            "type": "boolean"
+          }
+        }
+      },
+      "CommentAnnotationLocation": {
+        "type": "object",
+        "properties": {
+          "x": {
+            "type": "string"
+          },
+          "y": {
+            "type": "string"
+          },
+          "width": {
+            "type": "string"
+          },
+          "height": {
+            "type": "string"
+          }
+        }
+      },
+      "Cursor": {
+        "type": "object",
+        "properties": {
+          "hasNext": {
+            "type": "boolean"
+          },
+          "next": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "iam-oauth2-schema": {
+        "type": "oauth2",
+        "flows": {
+          "authorizationCode": {
+            "authorizationUrl": "https://accounts.zoho.com/oauth/v2/auth",
+            "tokenUrl": "https://accounts.zoho.com/oauth/v2/token",
+            "scopes": {
+              "WorkDrive.comments.READ": "View comments info.",
+              "WorkDrive.comments.CREATE": "Add comments.",
+              "WorkDrive.comments.UPDATE": "Update comments.",
+              "WorkDrive.comments.DELETE": "Delete comments."
+            }
+          }
+        }
+      }
+    }
+  }
+}

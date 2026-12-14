@@ -1,0 +1,1812 @@
+{
+  "schemaVersion": 1,
+  "tagAliases": {
+    "Chunk Upload": "chunk-upload",
+    "Collect Files": "collections",
+    "Comments": "comments",
+    "Data Templates and Custom Fields": "data-templates",
+    "External Sharing": "links",
+    "File Version": "versions",
+    "File/Folder Sharing": "sharing",
+    "Files/Folders": "files",
+    "Folder Customization": "folder-customization",
+    "Folders": "files",
+    "Follow Updates": "follow-updates",
+    "Get Recent Changes": "changes",
+    "Group Members": "groupmembers",
+    "Groups": "groups",
+    "Labels": "labels",
+    "My Folders Files": "private-space",
+    "Search": "search",
+    "Team Folder": "teamfolders",
+    "Team Folder Members": "teamfoldermembers",
+    "Team Member Files": "member-files",
+    "Team Members": "team-members",
+    "Teams": "teams",
+    "Templates": "templates",
+    "Users": "users"
+  },
+  "sections": [
+    {
+      "namespace": "files",
+      "title": "Files and folders",
+      "description": "Friendly command names for core file and folder operations.",
+      "operations": {
+        "Breadcrumbs_Of_File": {
+          "command": "breadcrumbs"
+        },
+        "Copy_Multiple_files_folders": {
+          "variants": [
+            {
+              "command": "multi-copy",
+              "match": {
+                "dataIsArray": true
+              }
+            },
+            {
+              "command": "copy",
+              "match": {
+                "titleIncludes": "Copy File/Folder"
+              }
+            }
+          ]
+        },
+        "Create_Folder": {
+          "command": "create",
+          "params": {
+            "name": {
+              "required": true
+            },
+            "parent_id": {
+              "required": true
+            }
+          },
+          "examples": [
+            "workdrive --profile default files:create --name \"New Folder\" --parent-id \"<folderId>\""
+          ]
+        },
+        "Create_Link_File": {
+          "command": "create-link",
+          "params": {
+            "resource_id": {
+              "required": true
+            },
+            "name": {
+              "required": true
+            },
+            "url_link": {
+              "flag": "--url",
+              "required": true
+            }
+          }
+        },
+        "Create_New_File": {
+          "command": "create-native",
+          "params": {
+            "parent_id": {
+              "required": true
+            },
+            "name": {
+              "required": true
+            },
+            "service_type": {
+              "flag": "--service",
+              "required": true
+            }
+          }
+        },
+        "Create_Zip_File": {
+          "command": "create-zip",
+          "params": {
+            "resource_id": {
+              "required": true
+            },
+            "destination_id": {
+              "flag": "--destination-id"
+            }
+          }
+        },
+        "Download_Progress": {
+          "command": "download-progress"
+        },
+        "Download_Server_File": {
+          "command": "download",
+          "params": {
+            "version": {
+              "flag": "--version-number",
+              "description": "Optional file version number to download."
+            }
+          },
+          "examples": [
+            "workdrive --profile default files:download --resource-id \"<fileId>\" --out ./download.bin"
+          ]
+        },
+        "Fetch_Files_Folders": {
+          "command": "get",
+          "examples": [
+            "workdrive --profile default files:get --resource-id \"<fileId>\""
+          ]
+        },
+        "File_Property": {
+          "command": "property"
+        },
+        "Generate_File_Summary": {
+          "command": "generate-summary",
+          "params": {
+            "resource_id": {
+              "required": true
+            },
+            "org_id": {
+              "required": true
+            }
+          }
+        },
+        "Get_Comments": {
+          "command": "comments"
+        },
+        "Get_DT_Assoc_With_File_Folder": {
+          "command": "data-templates"
+        },
+        "Get_File_List": {
+          "command": "list",
+          "examples": [
+            "workdrive --profile default files:list --folder-id \"<folderId>\""
+          ]
+        },
+        "Get_File_Preview": {
+          "command": "preview"
+        },
+        "Get_File_Statistics": {
+          "command": "statistics"
+        },
+        "Get_File_Summary": {
+          "command": "summary"
+        },
+        "Get_Shared_Links": {
+          "command": "links"
+        },
+        "Get_Shared_Users": {
+          "command": "shared-users"
+        },
+        "Get_Version": {
+          "command": "versions"
+        },
+        "Import_To_Native": {
+          "command": "import-to-native"
+        },
+        "Multi_Download": {
+          "command": "multi-download"
+        },
+        "Un_Zip_File": {
+          "command": "unzip",
+          "params": {
+            "selected_file_extraction": {
+              "required": true
+            },
+            "merge": {
+              "required": true
+            }
+          }
+        },
+        "Update_Files_Folders": {
+          "variants": [
+            {
+              "command": "move",
+              "match": {
+                "attributeNames": ["parent_id"]
+              },
+              "params": {
+                "parent_id": {
+                  "flag": "--destination-id"
+                }
+              }
+            },
+            {
+              "command": "remove-from-index",
+              "match": {
+                "attributeEquals": {
+                  "is_index_layout_file": false
+                }
+              }
+            },
+            {
+              "command": "rename",
+              "match": {
+                "attributeNames": ["name"]
+              },
+              "params": {
+                "name": {
+                  "flag": "--new-name"
+                }
+              }
+            },
+            {
+              "command": "permanent-delete",
+              "match": {
+                "attributeEquals": {
+                  "status": "61"
+                }
+              },
+              "params": {
+                "status": {
+                  "value": 61
+                }
+              }
+            },
+            {
+              "command": "favorite-add",
+              "match": {
+                "attributeEquals": {
+                  "favorite": true
+                }
+              }
+            },
+            {
+              "command": "favorite-remove",
+              "match": {
+                "attributeEquals": {
+                  "favorite": false
+                }
+              }
+            },
+            {
+              "command": "restore",
+              "match": {
+                "titleEquals": "Restore File/Folder"
+              },
+              "params": {
+                "status": {
+                  "value": 1
+                }
+              }
+            },
+            {
+              "command": "trash",
+              "match": {
+                "attributeEquals": {
+                  "status": "51"
+                }
+              },
+              "params": {
+                "status": {
+                  "value": 51
+                }
+              }
+            },
+            {
+              "command": "enable-editing",
+              "match": {
+                "attributeEquals": {
+                  "is_marked_final": false
+                }
+              }
+            },
+            {
+              "command": "checkout",
+              "match": {
+                "attributeEquals": {
+                  "lock_status": "1"
+                }
+              }
+            },
+            {
+              "command": "checkin",
+              "match": {
+                "attributeEquals": {
+                  "lock_status": "2"
+                }
+              }
+            },
+            {
+              "command": "mark-final",
+              "match": {
+                "attributeEquals": {
+                  "is_marked_final": true
+                }
+              }
+            },
+            {
+              "command": "add-to-index",
+              "match": {
+                "attributeEquals": {
+                  "is_index_layout_file": true
+                }
+              }
+            },
+            {
+              "command": "update-link",
+              "match": {
+                "attributeNames": ["url_link"]
+              },
+              "params": {
+                "url_link": {
+                  "flag": "--url"
+                }
+              }
+            },
+            {
+              "command": "mark-ready",
+              "match": {
+                "titleEquals": "Mark File as Ready"
+              }
+            }
+          ]
+        },
+        "Update_Multiple_files_folders": {
+          "variants": [
+            {
+              "command": "multi-trash",
+              "match": {
+                "dataIsArray": true,
+                "attributeEquals": {
+                  "status": "51"
+                }
+              },
+              "examples": [
+                "workdrive --profile default files:multi-trash --body-json \"{\"data\":[{\"type\":\"files\",\"id\":\"<id1>\",\"attributes\":{\"status\":\"51\"}},{\"type\":\"files\",\"id\":\"<id2>\",\"attributes\":{\"status\":\"51\"}}]}\""
+              ],
+              "description": "Move multiple files/folders to trash"
+            },
+            {
+              "command": "multi-favorite-add",
+              "match": {
+                "dataIsArray": true,
+                "attributeEquals": {
+                  "favorite": true
+                }
+              },
+              "description": "Mark multiple files/folders as favorites"
+            },
+            {
+              "command": "multi-move",
+              "match": {
+                "dataIsArray": true,
+                "attributeNames": [
+                  "parent_id"
+                ]
+              },
+              "description": "Move multiple files/folders to a destination folder"
+            },
+            {
+              "command": "multi-favorite-remove",
+              "match": {
+                "dataIsArray": true,
+                "attributeEquals": {
+                  "favorite": false
+                }
+              },
+              "description": "Remove multiple files/folders from favorites"
+            },
+            {
+              "command": "multi-restore",
+              "match": {
+                "dataIsArray": true,
+                "attributeEquals": {
+                  "status": "1"
+                }
+              },
+              "description": "Restore multiple files/folders"
+            },
+            {
+              "command": "multi-permanent-delete",
+              "match": {
+                "dataIsArray": true,
+                "attributeEquals": {
+                  "status": "61"
+                }
+              },
+              "description": "Permanently delete multiple files/folders"
+            }
+          ]
+        },
+        "Upload_Large_File": {
+          "command": "upload-large"
+        },
+        "Upload_Status": {
+          "command": "upload-progress"
+        },
+        "Zip_Progress_File": {
+          "command": "zip-progress"
+        }
+      }
+    },
+    {
+      "namespace": "versions",
+      "title": "File versions",
+      "description": "Version upload, download, restore, and delete operations.",
+      "operations": {
+        "Delete_Version": {
+          "command": "delete"
+        },
+        "Download_Server_File_Version": {
+          "command": "download",
+          "params": {
+            "version": {
+              "flag": "--version-number",
+              "description": "The file version number to download."
+            }
+          }
+        },
+        "Restore_To_Version": {
+          "command": "restore",
+          "params": {
+            "resource_id": {
+              "required": true
+            },
+            "revert_to": {
+              "required": true
+            }
+          }
+        },
+        "Upload_New_Version": {
+          "command": "upload"
+        }
+      }
+    },
+    {
+      "namespace": "comments",
+      "title": "Comments",
+      "description": "File comment creation, replies, edits, and state changes.",
+      "operations": {
+        "Create_Comments": {
+          "variants": [
+            {
+              "command": "create-reply",
+              "params": {
+                "resource_id": {
+                  "required": true
+                },
+                "parent_comment_id": {
+                  "required": true
+                },
+                "comment_html": {
+                  "required": true
+                }
+              },
+              "match": {
+                "attributeNames": [
+                  "parent_comment_id"
+                ]
+              }
+            },
+            {
+              "command": "create-comment",
+              "params": {
+                "resource_id": {
+                  "required": true
+                },
+                "comment_html": {
+                  "required": true
+                }
+              },
+              "match": {
+                "titleEquals": "Create Comment"
+              }
+            }
+          ]
+        },
+        "Update_Comments": {
+          "variants": [
+            {
+              "command": "update:resolve",
+              "params": {
+                "resolved": {
+                  "required": true
+                }
+              },
+              "match": {
+                "attributeEquals": {
+                  "resolved": true
+                }
+              }
+            },
+            {
+              "command": "update:reopen",
+              "params": {
+                "resolved": {
+                  "required": true
+                }
+              },
+              "match": {
+                "attributeEquals": {
+                  "resolved": false
+                }
+              }
+            },
+            {
+              "command": "update:edit",
+              "params": {
+                "comment_html": {
+                  "required": true
+                }
+              },
+              "match": {
+                "attributeNames": ["comment_html"]
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "namespace": "sharing",
+      "title": "Collaboration sharing",
+      "description": "File and folder collaboration shares backed by the permissions APIs.",
+      "operations": {
+        "Create_Files_Folders_Share": {
+          "params": {
+            "share_to": {
+              "flag": "--group-id"
+            }
+          },
+          "variants": [
+            {
+              "command": "create:publish",
+              "params": {
+                "resource_id": {
+                  "required": true
+                },
+                "role_id": {
+                  "required": true
+                }
+              },
+              "match": {
+                "attributeEquals": {
+                  "shared_type": "publish"
+                }
+              },
+              "examples": [
+                "workdrive --profile default sharing:create:publish --resource-id \"<fileId>\" --role-id 34"
+              ]
+            },
+            {
+              "command": "create:share-everyone",
+              "params": {
+                "resource_id": {
+                  "required": true
+                },
+                "role_id": {
+                  "required": true
+                }
+              },
+              "match": {
+                "attributeEquals": {
+                  "shared_type": "everyone"
+                }
+              }
+            },
+            {
+              "command": "create:share-group",
+              "params": {
+                "resource_id": {
+                  "required": true
+                },
+                "share_to": {
+                  "required": true
+                },
+                "role_id": {
+                  "required": true
+                }
+              },
+              "match": {
+                "attributeEquals": {
+                  "shared_type": "groupmembers"
+                }
+              }
+            },
+            {
+              "command": "create:share-personal",
+              "params": {
+                "resource_id": {
+                  "required": true
+                },
+                "email_id": {
+                  "required": true
+                },
+                "role_id": {
+                  "required": true
+                },
+                "send_notification_mail": {
+                  "required": true
+                }
+              },
+              "match": {
+                "attributeEquals": {
+                  "shared_type": "personal"
+                }
+              }
+            },
+            {
+              "command": "create:share-team",
+              "params": {
+                "resource_id": {
+                  "required": true
+                },
+                "role_id": {
+                  "required": true
+                }
+              },
+              "match": {
+                "attributeEquals": {
+                  "shared_type": "teammembers"
+                }
+              }
+            }
+          ]
+        },
+        "Delete_Permission": {
+          "command": "delete",
+          "params": {
+            "permission_id": {
+              "flag": "--share-id"
+            }
+          },
+          "examples": [
+            "workdrive --profile default sharing:delete --share-id \"<shareId>\""
+          ]
+        },
+        "Get_Collaboration_Info": {
+          "command": "get",
+          "params": {
+            "permission_id": {
+              "flag": "--share-id"
+            }
+          },
+          "examples": [
+            "workdrive --profile default sharing:get --share-id \"<shareId>\""
+          ]
+        },
+        "Update_Files_Folders_Share": {
+          "params": {
+            "permission_id": {
+              "flag": "--share-id"
+            }
+          },
+          "variants": [
+            {
+              "command": "update-role",
+              "params": {
+                "role_id": {
+                  "required": true
+                }
+              },
+              "match": {
+                "attributeNames": [
+                  "role_id"
+                ]
+              },
+              "examples": [
+                "workdrive --profile default sharing:update-role --share-id \"<shareId>\" --role-id 5"
+              ]
+            },
+            {
+              "command": "update-expiration",
+              "params": {
+                "expiration_date": {
+                  "required": true
+                }
+              },
+              "match": {
+                "attributeNames": [
+                  "expiration_date"
+                ]
+              },
+              "examples": [
+                "workdrive --profile default sharing:update-expiration --share-id \"<shareId>\" --expiration-date \"2026-12-31 23:59:59\""
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "namespace": "links",
+      "title": "External links",
+      "description": "External/public link creation and updates.",
+      "operations": {
+        "Create_External_Share": {
+          "variants": [
+            {
+              "command": "create:custom-link",
+              "params": {
+                "resource_id": {
+                  "required": true
+                },
+                "link_name": {
+                  "required": true
+                },
+                "request_user_data": {
+                  "required": true
+                },
+                "allow_download": {
+                  "required": true
+                },
+                "role_id": {
+                  "required": true
+                }
+              },
+              "match": {
+                "attributeNames": ["password_text"]
+              }
+            },
+            {
+              "command": "create:download-link",
+              "fixedBodyParams": [
+                {
+                  "name": "link_type",
+                  "value": "download"
+                }
+              ],
+              "params": {
+                "resource_id": {
+                  "required": true
+                },
+                "link_name": {
+                  "required": true
+                },
+                "request_user_data": {
+                  "value": false
+                },
+                "allow_download": {
+                  "value": true
+                }
+              },
+              "match": {
+                "attributeNames": ["download_link"]
+              }
+            }
+          ]
+        },
+        "Delete_Shared_Link": {
+          "command": "delete"
+        },
+        "Get_Link_Info": {
+          "command": "get"
+        },
+        "Update_External_Share": {
+          "variants": [
+            {
+              "command": "update-download",
+              "params": {
+                "allow_download": {
+                  "required": true
+                }
+              },
+              "match": {
+                "attributeNames": [
+                  "allow_download"
+                ]
+              }
+            },
+            {
+              "command": "update-expiration",
+              "params": {
+                "expiration_date": {
+                  "required": true
+                }
+              },
+              "match": {
+                "attributeNames": [
+                  "expiration_date"
+                ]
+              }
+            },
+            {
+              "command": "update-password",
+              "params": {
+                "is_password_protected": {
+                  "required": true
+                },
+                "password_text": {
+                  "required": true
+                }
+              },
+              "match": {
+                "attributeNames": [
+                  "is_password_protected",
+                  "password_text"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "namespace": "collections",
+      "title": "Collections",
+      "description": "Collect Files creation, submissions, and settings commands.",
+      "operations": {
+        "Create_collections": {
+          "variants": [
+            {
+              "command": "create:external",
+              "params": {
+                "parent_id": {
+                  "required": true
+                },
+                "collection_name": {
+                  "required": true
+                },
+                "request_user_data": {
+                  "value": true
+                },
+                "is_external": {
+                  "value": true
+                }
+              },
+              "match": {
+                "attributeEquals": {
+                  "is_external": true
+                }
+              }
+            },
+            {
+              "command": "create:internal",
+              "params": {
+                "parent_id": {
+                  "required": true
+                },
+                "collection_name": {
+                  "required": true
+                },
+                "is_external": {
+                  "value": false
+                }
+              },
+              "match": {
+                "attributeEquals": {
+                  "is_external": false
+                }
+              }
+            }
+          ]
+        },
+        "Get_List_Of_All_Collection_Links": {
+          "command": "links"
+        },
+        "Get_List_Of_All_Collection_Submissions": {
+          "command": "submissions"
+        },
+        "Get_List_Of_All_The_Submitted_Files": {
+          "command": "submission-files"
+        },
+        "Update_collections": {
+          "variants": [
+            {
+              "command": "update:convert-external",
+              "params": {
+                "request_user_data": {
+                  "value": true
+                },
+                "is_external": {
+                  "value": true
+                }
+              },
+              "match": {
+                "attributeNames": [
+                  "request_user_data",
+                  "input_fields"
+                ]
+              }
+            },
+            {
+              "command": "update:disable",
+              "match": {
+                "attributeEquals": {
+                  "state": "stop"
+                }
+              }
+            },
+            {
+              "command": "update:enable",
+              "match": {
+                "attributeEquals": {
+                  "state": "reactivate"
+                }
+              }
+            },
+            {
+              "command": "update:convert-internal",
+              "params": {
+                "is_external": {
+                  "value": false
+                }
+              },
+              "match": {
+                "attributeEquals": {
+                  "is_external": false
+                }
+              }
+            },
+            {
+              "command": "update:settings",
+              "params": {
+                "collection_name": { 
+                  "required": true 
+                },
+                "expiration_date": { 
+                  "required": true 
+                },
+                "upload_limit_per_user": { 
+                  "required": true 
+                },
+                "each_user_each_folder": { 
+                  "required": true 
+                }
+              },
+              "match": {
+                "attributeNames": [
+                  "collection_name", "expiration_date", "upload_limit_per_user", "each_user_each_folder"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "namespace": "data-templates",
+      "title": "Data templates",
+      "description": "Data template, custom field, and associated metadata commands.",
+      "operations": {
+        "Create_Custom_Field": {
+          "command": "create-custom-field",
+          "params": {
+            "display_name": {
+              "required": true
+            },
+            "type": {
+              "required": true
+            }
+          }
+        },
+        "Create_Data_Template": {
+          "command": "create-template",
+          "params": {
+            "name": {
+              "required": true
+            }
+          }
+        },
+        "Create_Multiple_custommetadata": {
+          "variants": [
+            {
+              "command": "create:associate-multiple",
+              "params": {
+                "resource_id": {
+                  "flag": "--resource-ids",
+                  "description": "Comma-separated IDs of the files/folders to associate. The same custom data is applied to each.",
+                  "required": true
+                },
+                "data_template_id": {
+                  "required": true
+                },
+                "custom_data": {
+                  "required": true
+                }
+              },
+              "match": {
+                "dataIsArray": true
+              }
+            },
+            {
+              "command": "create:associate-resource",
+              "params": {
+                "resource_id": {
+                  "required": true
+                },
+                "data_template_id": {
+                  "required": true
+                },
+                "custom_data": {
+                  "required": true
+                }
+              },
+              "match": {
+                "dataIsArray": false
+              }
+            }
+          ]
+        },
+        "Delete_Custom_Field": {
+          "command": "delete-custom-field"
+        },
+        "Delete_Data_Template": {
+          "command": "delete-template"
+        },
+        "Disassociate_Files_Folders_From_Data_Template": {
+          "command": "disassociate-resources"
+        },
+        "Get_List_Of_Custom_Fields_Of_Data_Template": {
+          "command": "custom-fields"
+        },
+        "Update_Custom_Field": {
+          "command": "update-custom-field"
+        },
+        "Update_datatemplates": {
+          "variants": [
+            {
+              "command": "update-description",
+              "match": {
+                "attributeNames": [
+                  "description"
+                ]
+              }
+            },
+            {
+              "command": "rename-template",
+              "match": {
+                "attributeNames": [
+                  "name"
+                ]
+              }
+            },
+            {
+              "command": "update-status",
+              "match": {
+                "attributeNames": [
+                  "status"
+                ]
+              }
+            }
+          ]
+        },
+        "Update_Values_Of_Associated_Files_Folders": {
+          "command": "update-associated-values",
+          "params": {
+            "custom_data": {
+              "required": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "namespace": "labels",
+      "title": "Labels",
+      "description": "Label lifecycle and label-to-resource association commands.",
+      "operations": {
+        "Add_Resource_Labels": {
+          "command": "add-resource"
+        },
+        "Create_Label": {
+          "command": "create",
+          "params": {
+            "name": {
+              "required": true
+            },
+            "color": {
+              "required": true
+            },
+            "user_id": {
+              "required": true
+            }
+          }
+        },
+        "Remove_Resource_Labels": {
+          "command": "remove-resource"
+        },
+        "Update_Labels": {
+          "variants": [
+            {
+              "command": "recolor",
+              "match": {
+                "attributeNames": [
+                  "color"
+                ]
+              }
+            },
+            {
+              "command": "rename",
+              "params": {
+                "name": {
+                  "required": true
+                }
+              },
+              "match": {
+                "attributeNames": ["name"]
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "namespace": "search",
+      "title": "Search",
+      "description": "Record search commands and query-oriented flag aliases.",
+      "operations": {
+        "Search_Records": {
+          "command": "records"
+        }
+      }
+    },
+    {
+      "namespace": "templates",
+      "title": "Templates and libraries",
+      "description": "Template libraries, template categories, and save-as-template commands.",
+      "operations": {
+        "Create_Template_Category": {
+          "command": "create",
+          "params": {
+            "category_name": {
+              "required": true
+            },
+            "library_id": {
+              "required": true
+            }
+          }
+        },
+        "Fetch_Libraries_Info": {
+          "command": "library"
+        },
+        "Fetch_Library_Categories_List": {
+          "command": "categories"
+        },
+        "Fetch_Library_Files_List": {
+          "command": "library-files"
+        },
+        "Fetch_Library_Permissions": {
+          "command": "permissions"
+        },
+        "Fetch_Public_Libraries": {
+          "command": "public-library"
+        },
+        "Fetch_Team_Libraries": {
+          "command": "org-library"
+        },
+        "Fetch_User_Libraries": {
+          "command": "my-library"
+        },
+        "Get_Template_Category_Info": {
+          "command": "category"
+        },
+        "Save_Resource_As_Template": {
+          "command": "save-as-template",
+          "params": {
+            "resource_id": {
+              "required": true
+            },
+            "name": {
+              "required": true
+            }
+          }
+        },
+        "Update_category": {
+          "variants": [
+            {
+              "command": "update-status",
+              "match": {
+                "attributeNames": [
+                  "status"
+                ]
+              }
+            },
+            {
+              "command": "rename-category",
+              "params": {
+                "category_name": {
+                  "required": true
+                }
+              },
+              "match": {
+                "attributeNames": ["category_name"]
+              }
+            }
+          ]
+        },
+        "Update_Library_User_View_Preference": {
+          "command": "update:change-sort-type-and-order",
+          "params": {
+            "sort_by": {
+              "required": true
+            },
+            "sort_order": {
+              "required": true
+            }
+          }
+        },
+        "Update_Org_Template_Admin_Role": {
+          "command": "update-template-admin-role"
+        }
+      }
+    },
+    {
+      "namespace": "teams",
+      "title": "Teams",
+      "description": "Team info, settings, users, groups, and team-level listings.",
+      "operations": {
+        "Get_All_Team_Folders": {
+          "command": "folders"
+        },
+        "Get_Current_Team_User": {
+          "command": "current-user"
+        },
+        "Get_List_Of_Data_Templates_In_A_Team": {
+          "command": "data-templates"
+        },
+        "Get_Team_Info": {
+          "command": "info"
+        },
+        "Get_Team_Setting": {
+          "command": "settings"
+        },
+        "Get_Team_Users": {
+          "command": "users"
+        },
+        "List_Team_Groups": {
+          "command": "groups"
+        },
+        "Update_Teams": {
+          "variants": [
+            {
+              "command": "update-description",
+              "match": {
+                "attributeNames": [
+                  "description"
+                ]
+              }
+            },
+            {
+              "command": "set-preferred",
+              "match": {
+                "attributeNames": [
+                  "is_preferred"
+                ]
+              }
+            },
+            {
+              "command": "rename",
+              "params": {
+                "name": {
+                  "required": true
+                }
+              },
+              "match": {
+                "attributeNames": ["name"]
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "namespace": "teamfolders",
+      "title": "Team folders",
+      "description": "Team folder listings, settings, lifecycle, and sharing-related listings.",
+      "operations": {
+        "Create_Team_Folder": {
+          "command": "create",
+          "params": {
+            "name": {
+              "required": true
+            },
+            "parent_id": {
+              "required": true
+            },
+            "is_public_within_team": {
+              "required": true
+            }
+          }
+        },
+        "Delete_Teamfolder": {
+          "command": "delete"
+        },
+        "Empty_Trash": {
+          "command": "empty-trash"
+        },
+        "Get_My_Draft_Files": {
+          "command": "drafts"
+        },
+        "Get_Team_Folder_Files": {
+          "command": "files"
+        },
+        "Get_Team_Folder_Folders": {
+          "command": "folders"
+        },
+        "Get_Team_Folder_Links": {
+          "command": "links"
+        },
+        "Get_Team_Folder_Setting": {
+          "command": "settings"
+        },
+        "Get_Team_Folder_Shared_Users": {
+          "command": "shared-users"
+        },
+        "Get_Team_Folders_Info": {
+          "command": "info"
+        },
+        "Get_Trashed_Files": {
+          "command": "trashed-files"
+        },
+        "Get_Unread_Files": {
+          "command": "unread-files"
+        },
+        "Update_settings": {
+          "variants": [
+            {
+              "command": "update-document-conversion",
+              "match": {
+                "attributeNames": [
+                  "is_document_conversion"
+                ]
+              }
+            },
+            {
+              "command": "update-viewer-download",
+              "match": {
+                "attributeNames": [
+                  "can_viewer_download"
+                ]
+              }
+            },
+            {
+              "command": "update-external-sharing",
+              "match": {
+                "attributeNames": [
+                  "allow_external_sharing"
+                ]
+              }
+            }
+          ]
+        },
+        "Update_Team_Folder": {
+          "variants": [
+            {
+              "command": "pin",
+              "match": {
+                "attributeEquals": {
+                  "is_pinned": true
+                }
+              }
+            },
+            {
+              "command": "update-description",
+              "match": {
+                "attributeNames": [
+                  "description"
+                ]
+              }
+            },
+            {
+              "command": "unpin",
+              "match": {
+                "attributeEquals": {
+                  "is_pinned": false
+                }
+              }
+            },
+            {
+              "command": "unarchive",
+              "match": {
+                "attributeEquals": {
+                  "status": "1"
+                }
+              }
+            },
+            {
+              "command": "archive",
+              "match": {
+                "attributeEquals": {
+                  "status": "43"
+                }
+              }
+            },
+            {
+              "command": "rename",
+              "match": {
+                "attributeNames": ["name"]
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "namespace": "teamfoldermembers",
+      "title": "Team folder members",
+      "description": "Add, update, and remove team folder members or groups.",
+      "operations": {
+        "Create_Team_Folder_Members": {
+          "command": "add-user",
+          "params": {
+            "email_id": {
+              "flag": "--email",
+              "required": true
+            },
+            "share_to": {
+              "flag": "--group-id"
+            },
+            "resource_id": {
+              "required": true
+            },
+            "role_id": {
+              "required": true
+            }
+          },
+          "variants": [
+            {
+              "command": "add-group",
+              "params": {
+                "resource_id": {
+                  "required": true
+                },
+                "share_to": {
+                  "required": true
+                },
+                "role_id": {
+                  "required": true
+                }
+              },
+              "match": {
+                "attributeEquals": {
+                  "shared_type": "groupmembers"
+                }
+              }
+            }
+          ]
+        },
+        "Delete_Team_Folder_Member": {
+          "command": "delete"
+        },
+        "Update_Team_Folder_Member": {
+          "command": "update-role"
+        }
+      }
+    },
+    {
+      "namespace": "team-members",
+      "title": "Team members",
+      "description": "Invite, suspend, transfer, and inspect team member relationships.",
+      "operations": {
+        "Get_User_Collaborators": {
+          "command": "collaborators"
+        },
+        "Get_User_Groups": {
+          "command": "groups"
+        },
+        "Invite_New_Users": {
+          "command": "invite",
+          "params": {
+            "email_id": {
+              "required": true
+            },
+            "category_id": {
+              "required": true
+            },
+            "role_id": {
+              "required": true
+            }
+          }
+        },
+        "Update_users": {
+          "command": "update-role",
+          "variants": [
+            {
+              "command": "transfer-and-delete",
+              "params": {
+                "ownership_transfer_id": {
+                  "required": true
+                }
+              },
+              "match": {
+                "attributeEquals": {
+                  "status": "DELETED"
+                },
+                "attributeNames": [
+                  "ownership_transfer_id"
+                ]
+              }
+            },
+            {
+              "command": "suspend",
+              "match": {
+                "attributeEquals": {
+                  "status": "SUSPENDED"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "namespace": "users",
+      "title": "Users",
+      "description": "User-oriented lookups that expose generated user commands.",
+      "operations": {
+        "Get_All_Teams_Of_User": {
+          "command": "teams",
+          "params": {
+            "zuid": {
+              "flag": "--user-id"
+            }
+          }
+        }
+      }
+    },
+    {
+      "namespace": "groups",
+      "title": "Groups",
+      "description": "Group create and update commands.",
+      "operations": {
+        "Create_Group": {
+          "command": "create",
+          "params": {
+            "name": {
+              "required": true
+            },
+            "parent_id": {
+              "required": true
+            },
+            "type": {
+              "required": true
+            }
+          }
+        },
+        "Update_Groups": {
+          "variants": [
+            {
+              "command": "update-description",
+              "match": {
+                "attributeNames": [
+                  "description"
+                ]
+              }
+            },
+            {
+              "command": "rename",
+              "params": {
+                "name": {
+                  "required": true
+                }
+              },
+              "match": {
+                "attributeNames": ["name"]
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "namespace": "groupmembers",
+      "title": "Group members",
+      "description": "Membership operations within a specific group.",
+      "operations": {
+        "Add_Member_In_Group": {
+          "command": "add-members",
+          "params": {
+            "member_zuid": {
+              "required": true
+            },
+            "group_id": {
+              "required": true
+            },
+            "role_id": {
+              "required": true
+            }
+          }
+        },
+        "Delete_Member": {
+          "command": "delete"
+        },
+        "Get_Group_Member_Info": {
+          "command": "get"
+        },
+        "Update_Member_Role": {
+          "command": "update-role"
+        }
+      }
+    },
+    {
+      "namespace": "private-space",
+      "title": "Private space",
+      "description": "Commands rooted in the current user's private WorkDrive space.",
+      "operations": {
+        "Allow_User_Document_Conversion": {
+          "command": "file-conversion"
+        },
+        "Empty_My_Folder_Trash": {
+          "command": "empty-trash"
+        },
+        "Get_My_Folder_Id": {
+          "command": "get"
+        },
+        "My_Folder_Files": {
+          "command": "files"
+        },
+        "My_Folder_Links": {
+          "command": "links"
+        },
+        "My_Trashed_Files": {
+          "command": "trashed-files"
+        },
+        "Sub_Folders": {
+          "command": "folders"
+        }
+      }
+    },
+    {
+      "namespace": "member-files",
+      "title": "Member files",
+      "description": "Suggested, recent, shared, and labeled member file listings.",
+      "operations": {
+        "Favorite_Files": {
+          "command": "favorites"
+        },
+        "Labeled_Files": {
+          "command": "labeled"
+        },
+        "Recent_Files": {
+          "command": "recent"
+        },
+        "Shared_With_Me_Files": {
+          "command": "shared-files"
+        },
+        "Shared_With_Me_Folders": {
+          "command": "shared-folders"
+        },
+        "Suggested_Files": {
+          "command": "suggested"
+        }
+      }
+    },
+    {
+      "namespace": "changes",
+      "title": "Recent changes",
+      "description": "Change feed and start-token commands.",
+      "operations": {
+        "Get_List_Of_Recent_Changes": {
+          "command": "list"
+        },
+        "Get_Start_Token": {
+          "command": "start-token"
+        }
+      }
+    },
+    {
+      "namespace": "follow-updates",
+      "title": "Follow updates",
+      "description": "Follow and unfollow update actions for multiple resources.",
+      "operations": {
+        "Update_Multiple_Follow_Updates": {
+          "variants": [
+            {
+              "command": "follow",
+              "match": {
+                "dataIsArray": true,
+                "attributeEquals": {
+                  "watch_preference.watch": true
+                }
+              }
+            },
+            {
+              "command": "unfollow",
+              "match": {
+                "dataIsArray": true,
+                "attributeEquals": {
+                  "watch_preference.watch": false
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "namespace": "chunk-upload",
+      "title": "Chunk upload",
+      "description": "Large-file chunk session management commands.",
+      "operations": {
+        "Chunk_File_Upload": {
+          "command": "upload-large"
+        },
+        "Chunk_Revision_Upload_Commit_Session": {
+          "command": "commit-revision-session"
+        },
+        "Chunk_Revision_Upload_Create_Session": {
+          "command": "create-revision-session"
+        },
+        "Chunk_Upload_Commit_Session": {
+          "command": "commit-session"
+        },
+        "Chunk_Upload_Create_Session": {
+          "command": "create-session"
+        },
+        "Chunk_Upload_Status": {
+          "command": "session-progress"
+        }
+      }
+    },
+    {
+      "namespace": "folder-customization",
+      "title": "Folder customization",
+      "description": "Custom folder creation and customization toggles.",
+      "operations": {
+        "Create_Customized_Folder": {
+          "command": "create",
+          "params": {
+            "name": {
+              "required": true
+            },
+            "parent_id": {
+              "required": true
+            }
+          }
+        },
+        "Update_Folder_Customization": {
+          "variants": [
+            {
+              "command": "disable-customization",
+              "match": {
+                "attributeEquals": {
+                  "customized": false
+                }
+              }
+            },
+            {
+              "command": "enable-customization",
+              "match": {
+                "attributeEquals": {
+                  "customized": true
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "namespace": "workflows",
+      "title": "Workflows",
+      "description": "Workflow start, abort, transition, and instance-inspection commands.",
+      "operations": {
+        "Abort_Workflow_For_A_File_Folder": {
+          "command": "abort"
+        },
+        "Get_Actions_For_A_Transition": {
+          "command": "transition-actions"
+        },
+        "Get_During_Actions_For_An_Instance_Transition": {
+          "command": "during-actions"
+        },
+        "Get_List_Of_Workflows_In_A_Team": {
+          "command": "team-workflows"
+        },
+        "Get_Users_For_An_Instance_Transition": {
+          "command": "transition-users"
+        },
+        "Get_Workflow_Instance": {
+          "command": "instance"
+        },
+        "Get_Workflow_Instances_For_A_File_Folder": {
+          "command": "resource-instances"
+        },
+        "Get_Workflow_Instances_For_A_User": {
+          "command": "user-instances"
+        },
+        "Get_Workflow_Instances_For_A_Workflow": {
+          "command": "workflow-instances"
+        },
+        "Perform_Transition_For_A_Workflow_Instance": {
+          "command": "perform-transition",
+          "params": {
+            "transition_id": {
+              "required": true
+            }
+          }
+        },
+        "Start_Workflow_For_A_File_Folder": {
+          "command": "start",
+          "params": {
+            "workflow_id": {
+              "required": true
+            }
+          }
+        }
+      }
+    }
+  ]
+}

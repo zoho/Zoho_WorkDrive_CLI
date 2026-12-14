@@ -1,0 +1,1243 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Zoho WorkDrive Documentation",
+    "description": "WorkDrive API",
+    "license": {
+      "name": "Apache 2.0"
+    },
+    "version": "1.0"
+  },
+  "servers": [
+    {
+      "url": "https://www.zohoapis.com/workdrive"
+    }
+  ],
+  "tags": [
+    {
+      "name": "External Sharing"
+    }
+  ],
+  "paths": {
+    "/api/v1/links/{link_id}": {
+      "get": {
+        "tags": [
+          "External Sharing"
+        ],
+        "summary": "Get External Share Link Info",
+        "description": "Retrieves detailed information for a specific external share link.",
+        "operationId": "Get_Link_Info",
+        "parameters": [
+          {
+            "name": "link_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Unique ID of the shared link"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved external share link information",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Link"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "R008": {
+                    "summary": "Unauthorized access",
+                    "description": "R008"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "F000": {
+                    "summary": "General exception",
+                    "description": "F000"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "iam-oauth2-schema": [
+              "WorkDrive.links.READ"
+            ]
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "External Sharing"
+        ],
+        "summary": "Revoke External Share Link",
+        "description": "Revokes an existing external share link for a resource.",
+        "operationId": "Delete_Shared_Link",
+        "parameters": [
+          {
+            "name": "link_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Unique ID of the shared link"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "External share link revoked successfully"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "F000": {
+                    "summary": "General exception",
+                    "description": "F000"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "iam-oauth2-schema": [
+              "WorkDrive.links.DELETE"
+            ]
+          }
+        ]
+      },
+      "patch": {
+        "tags": [
+          "External Sharing"
+        ],
+        "summary": "Update External Share",
+        "description": "Supports Change Download Link Settings, Change Expiration Settings and Change Password Link Settings",
+        "operationId": "Update_External_Share",
+        "parameters": [
+          {
+            "name": "link_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Unique ID of the shared link"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/vnd.api+json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "data": {
+                        "title": "Change Download Link Settings",
+                        "required": [
+                          "type"
+                        ],
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "description": "The JSON:API resource type. Always \"links\".",
+                            "enum": [
+                              "links"
+                            ]
+                          },
+                          "attributes": {
+                            "type": "object",
+                            "properties": {
+                              "allow_download": {
+                                "type": "boolean",
+                                "description": "Set as \"true\" or \"false\" to allow or restrict downloads",
+                                "example": "true"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "example": {
+                      "data": {
+                        "type": "links",
+                        "attributes": {
+                          "allow_download": true
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "data": {
+                        "title": "Change Expiration Settings",
+                        "required": [
+                          "type"
+                        ],
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "description": "The JSON:API resource type. Always \"links\".",
+                            "enum": [
+                              "links"
+                            ]
+                          },
+                          "attributes": {
+                            "type": "object",
+                            "properties": {
+                              "expiration_date": {
+                                "type": "string",
+                                "description": "Expiration time of the shared link. By default, the link won't expire. This field is optional. Format: yyyy-mm-dd hh:mm:ss (hh is in 24-hour format).",
+                                "example": "2021-10-01 23:59:59"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "example": {
+                      "data": {
+                        "type": "links",
+                        "attributes": {
+                          "expiration_date": "2021-10-01 23:59:59"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "data": {
+                        "title": "Change Password Link Settings",
+                        "required": [
+                          "type"
+                        ],
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "description": "The JSON:API resource type. Always \"links\".",
+                            "enum": [
+                              "links"
+                            ]
+                          },
+                          "attributes": {
+                            "type": "object",
+                            "properties": {
+                              "is_password_protected": {
+                                "type": "boolean",
+                                "description": "Set as \"true\" or \"false\" to enable or disable password protection",
+                                "example": "false"
+                              },
+                              "password_text": {
+                                "type": "string",
+                                "description": "New password for the shared link",
+                                "example": "updatedpassword"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "example": {
+                      "data": {
+                        "type": "links",
+                        "attributes": {
+                          "is_password_protected": false,
+                          "password_text": "updatedpassword"
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Download link settings updated successfully",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Link"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "COL005": {
+                    "summary": "The expiration date format should be in yyyy-mm-dd or yyyy-m-d hh:mm",
+                    "description": "COL005"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "R909": {
+                    "summary": "Link name cannot be null or empty",
+                    "description": "R909"
+                  },
+                  "F000": {
+                    "summary": "General exception",
+                    "description": "F000"
+                  },
+                  "R265": {
+                    "summary": "Password failed to satisfy policy settings made by team",
+                    "description": "R265"
+                  },
+                  "R262": {
+                    "summary": "Team mandates password for all external links",
+                    "description": "R262"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "iam-oauth2-schema": [
+              "WorkDrive.links.UPDATE"
+            ]
+          }
+        ]
+      }
+    },
+    "/api/v1/links": {
+      "post": {
+        "tags": [
+          "External Sharing"
+        ],
+        "summary": "Create External Share",
+        "description": "Supports Create External Share Custom Link and Create External Share Download Link",
+        "operationId": "Create_External_Share",
+        "requestBody": {
+          "content": {
+            "application/vnd.api+json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "data": {
+                        "title": "Create External Share Custom Link",
+                        "required": [
+                          "type"
+                        ],
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "description": "The JSON:API resource type. Always \"links\".",
+                            "enum": [
+                              "links"
+                            ]
+                          },
+                          "attributes": {
+                            "type": "object",
+                            "properties": {
+                              "resource_id": {
+                                "type": "string",
+                                "description": "Unique ID of the file/folder",
+                                "example": "cjrrr81bad43595d94a5bbbb4ea1589ef9236"
+                              },
+                              "link_name": {
+                                "type": "string",
+                                "description": "Name of the link to be shared",
+                                "example": "notes"
+                              },
+                              "request_user_data": {
+                                "type": "boolean",
+                                "description": "Set as \"true\" if user info is required",
+                                "example": "true"
+                              },
+                              "allow_download": {
+                                "type": "boolean",
+                                "description": "Set as \"true\" to allow download",
+                                "example": "true"
+                              },
+                              "password_text": {
+                                "type": "string",
+                                "description": "Password to secure the shared link",
+                                "example": "yourpassword"
+                              },
+                              "input_fields": {
+                                "type": "array",
+                                "description": "Required user fields when request_user_data is true",
+                                "format": "json",
+                                "example": "[{\"field_name\":\"Name\",\"field_type\":\"TEXT\",\"is_name_field\":true}]",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "field_name": {
+                                      "type": "string",
+                                      "description": "User-visible field label.",
+                                      "example": "Name"
+                                    },
+                                    "field_type": {
+                                      "type": "string",
+                                      "description": "Field data type. Supported values include TEXT, EMAIL_ID, PHONE.",
+                                      "example": "TEXT"
+                                    },
+                                    "is_name_field": {
+                                      "type": "boolean",
+                                      "description": "Set true when this field captures the uploader name.",
+                                      "example": "true"
+                                    }
+                                  }
+                                }
+                              },
+                              "role_id": {
+                                "type": "integer",
+                                "description": "Role ID to apply to the newly created link. Allowed values: 5 (Editor), 6 (View & Comment), 7 (Upload), 34 (Viewer). For folders: Editor, Upload, Viewer. For native files (Document, Spreadsheet, Presentation): Editor, View & Comment, Viewer. For other files: Viewer only.",
+                                "example": "7"
+                              },
+                              "expiration_date": {
+                                "type": "string",
+                                "description": "If set any date, the share link will be deactivated after the expiry date. Format: yyyy-mm-dd hh:mm:ss (hh is in 24-hour format).",
+                                "example": "2021-04-15 23:59:59"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "example": {
+                      "data": {
+                        "type": "links",
+                        "attributes": {
+                          "resource_id": "cjrrr81bad43595d94a5bbbb4ea1589ef9236",
+                          "link_name": "notes",
+                          "request_user_data": true,
+                          "allow_download": true,
+                          "password_text": "yourpassword",
+                          "input_fields": [
+                            {
+                              "field_name": "Name",
+                              "field_type": "TEXT",
+                              "is_name_field": true
+                            }
+                          ],
+                          "role_id": "7",
+                          "expiration_date": "2021-04-15 23:59:59"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "data": {
+                        "title": "Create External Share Download Link",
+                        "required": [
+                          "type"
+                        ],
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "description": "The JSON:API resource type. Always \"links\".",
+                            "enum": [
+                              "links"
+                            ]
+                          },
+                          "attributes": {
+                            "type": "object",
+                            "properties": {
+                              "resource_id": {
+                                "type": "string",
+                                "description": "Unique ID of the file/folder",
+                                "example": "cjrrr55b395f872ad4b0a8c52b02eab98c1c5"
+                              },
+                              "link_name": {
+                                "type": "string",
+                                "description": "Name of the link to be shared",
+                                "example": "report2021"
+                              },
+                              "request_user_data": {
+                                "type": "boolean",
+                                "description": "Should be \"false\"",
+                                "example": "false"
+                              },
+                              "allow_download": {
+                                "type": "boolean",
+                                "description": "Should be \"true\"",
+                                "example": "true"
+                              },
+                              "expiration_date": {
+                                "type": "string",
+                                "description": "Expiration time of the shared link. By default, the link won't expire. This field is optional. Format: yyyy-mm-dd hh:mm:ss (hh is in 24-hour format).",
+                                "example": "2021-05-01 23:59:59"
+                              },
+                              "download_link": {
+                                "type": "object",
+                                "properties": {
+                                  "download_limit": {
+                                    "type": "integer",
+                                    "description": "Maximum number of downloads allowed per user.",
+                                    "example": "5"
+                                  }
+                                },
+                                "description": "Maximum number of downloads allowed for the link",
+                                "format": "json",
+                                "example": "{ \"download_limit\": 5 }"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "example": {
+                      "data": {
+                        "type": "links",
+                        "attributes": {
+                          "resource_id": "cjrrr55b395f872ad4b0a8c52b02eab98c1c5",
+                          "link_name": "report2021",
+                          "request_user_data": false,
+                          "allow_download": true,
+                          "expiration_date": "2021-05-01 23:59:59",
+                          "download_link": {
+                            "download_limit": 5
+                          }
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "External share link created successfully",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Link"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "R911": {
+                    "summary": "External link sharing is not allowed",
+                    "description": "R911"
+                  }
+                }
+              }
+            }
+          },
+          "412": {
+            "description": "Precondition Failed",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "R233": {
+                    "summary": "Invalid field_name and field_type combination",
+                    "description": "R233"
+                  },
+                  "R234": {
+                    "summary": "Input_fields Required, when RequestUserData is enabled",
+                    "description": "R234"
+                  },
+                  "R231": {
+                    "summary": "Input_fields cannot be NUll or Empty, when RequestUserData is enabled",
+                    "description": "R231"
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "COL005": {
+                    "summary": "The expiration date format should be in yyyy-mm-dd or yyyy-m-d hh:mm",
+                    "description": "COL005"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "R265": {
+                    "summary": "Password failed to satisfy policy settings made by team",
+                    "description": "R265"
+                  },
+                  "R908": {
+                    "summary": "Allow Download is restricted for View role from team folder settings",
+                    "description": "R908"
+                  },
+                  "R262": {
+                    "summary": "Team mandates password for all external links",
+                    "description": "R262"
+                  },
+                  "F000": {
+                    "summary": "General exception",
+                    "description": "F000"
+                  },
+                  "R906": {
+                    "summary": "External sharing limit exceeded",
+                    "description": "R906"
+                  },
+                  "R909": {
+                    "summary": "Link name cannot be null or empty",
+                    "description": "R909"
+                  },
+                  "R912": {
+                    "summary": "download link creation disabled by settings",
+                    "description": "R912"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "iam-oauth2-schema": [
+              "WorkDrive.links.CREATE"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "DownloadLink": {
+        "type": "object",
+        "properties": {
+          "downloadLimit": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "downloadLimitPerUser": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "ViewPreferenceInfo": {
+        "type": "object",
+        "properties": {
+          "sortBy": {
+            "type": "string"
+          },
+          "sortOrder": {
+            "type": "string"
+          },
+          "filteredBy": {
+            "type": "string"
+          },
+          "layout": {
+            "type": "string"
+          },
+          "listingColumns": {
+            "type": "string"
+          },
+          "gridViewSize": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "groupFolders": {
+            "type": "boolean"
+          }
+        }
+      },
+      "Report": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string"
+          },
+          "userName": {
+            "type": "string"
+          },
+          "eventBy": {
+            "type": "string"
+          },
+          "additionalInformation": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "recentActionTimeInMillis": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "actionId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "downloadCount": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "viewCount": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "details": {
+            "$ref": "#/components/schemas/AccessInformation"
+          },
+          "uploadCount": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "avatarUrl": {
+            "type": "string"
+          },
+          "isSupportAccessed": {
+            "type": "boolean"
+          },
+          "event_by_user_type": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "recentActionTime": {
+            "type": "string"
+          },
+          "recentAction": {
+            "type": "string"
+          }
+        }
+      },
+      "AccessInformation": {
+        "type": "object",
+        "properties": {
+          "location": {
+            "type": "string"
+          },
+          "device": {
+            "type": "string"
+          },
+          "os": {
+            "type": "string"
+          },
+          "browser": {
+            "type": "string"
+          },
+          "ipAddress": {
+            "type": "string"
+          }
+        }
+      },
+      "EmbedMode": {
+        "type": "object",
+        "properties": {
+          "dimension": {
+            "$ref": "#/components/schemas/Dimension"
+          },
+          "embedUrl": {
+            "type": "string"
+          }
+        }
+      },
+      "Dimension": {
+        "type": "object",
+        "properties": {
+          "width": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "height": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "Cursor": {
+        "type": "object",
+        "properties": {
+          "hasNext": {
+            "type": "boolean"
+          },
+          "next": {
+            "type": "string"
+          }
+        }
+      },
+      "DataEntry": {
+        "type": "object",
+        "properties": {
+          "fields": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object"
+            }
+          }
+        }
+      },
+      "Field": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "fieldName": {
+            "type": "string"
+          },
+          "encryptField": {
+            "type": "boolean"
+          },
+          "fieldType": {
+            "type": "string",
+            "enum": [
+              "NUMBER",
+              "PHONE",
+              "TEXT",
+              "EMAIL_ID",
+              "MULTISELECT",
+              "RADIO_BUTTON",
+              "CHECKBOX"
+            ]
+          },
+          "isNameField": {
+            "type": "boolean"
+          },
+          "fieldOptions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "fieldValue": {
+            "type": "object"
+          },
+          "status": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "Timeline": {
+        "type": "object",
+        "properties": {
+          "cursorLink": {
+            "$ref": "#/components/schemas/CursorLink"
+          },
+          "action_id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "action_type": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "ip_address": {
+            "type": "string"
+          },
+          "device": {
+            "type": "string"
+          },
+          "os": {
+            "type": "string"
+          },
+          "browser": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "event_by": {
+            "type": "string"
+          },
+          "event_by_user": {
+            "type": "string"
+          },
+          "eventByUserEmailId": {
+            "type": "string"
+          },
+          "user_agent": {
+            "type": "string"
+          },
+          "avatar_url": {
+            "type": "string"
+          },
+          "event_by_user_type": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "time": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "accessTime": {
+            "type": "string"
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Events"
+            }
+          },
+          "resource_name": {
+            "type": "string"
+          },
+          "operation": {
+            "type": "string"
+          },
+          "audit_info": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "byte"
+            }
+          },
+          "info": {
+            "type": "string"
+          },
+          "access_time": {
+            "type": "string"
+          }
+        }
+      },
+      "Register": {
+        "type": "object",
+        "properties": {
+          "cursorLink": {
+            "$ref": "#/components/schemas/CursorLink"
+          },
+          "registryId": {
+            "type": "string"
+          },
+          "linkId": {
+            "type": "string"
+          },
+          "collectionLinkId": {
+            "type": "string"
+          },
+          "userName": {
+            "type": "string"
+          },
+          "userId": {
+            "type": "string"
+          },
+          "createdTimeInMillis": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "modifiedTimeInMillis": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "dataEntry": {
+            "$ref": "#/components/schemas/DataEntry"
+          }
+        }
+      },
+      "Events": {
+        "type": "object",
+        "properties": {
+          "cursorLink": {
+            "$ref": "#/components/schemas/CursorLink"
+          },
+          "event_id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "actionType": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "event_by": {
+            "type": "string"
+          },
+          "resource_id": {
+            "type": "string"
+          },
+          "resource_type": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "resource_name": {
+            "type": "string"
+          },
+          "time": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "eventInfo": {
+            "type": "string"
+          },
+          "library_name": {
+            "type": "string"
+          },
+          "parent_id": {
+            "type": "string"
+          },
+          "from_parent_id": {
+            "type": "string"
+          },
+          "parent_resource_name": {
+            "type": "string"
+          },
+          "parent_resource_type": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "iconClass": {
+            "type": "string"
+          },
+          "actionId": {
+            "type": "string"
+          },
+          "opened_time": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "event_time": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "auditinfo": {
+            "type": "string"
+          },
+          "isSupportAccessed": {
+            "type": "boolean"
+          },
+          "isActionPerformedByAdmin": {
+            "type": "boolean"
+          },
+          "action_status": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "timeI18": {
+            "type": "string"
+          }
+        }
+      },
+      "CursorLink": {
+        "type": "object",
+        "properties": {
+          "cursor": {
+            "$ref": "#/components/schemas/Cursor"
+          }
+        }
+      },
+      "Link": {
+        "type": "object",
+        "properties": {
+          "cursorLink": {
+            "$ref": "#/components/schemas/CursorLink"
+          },
+          "linkId": {
+            "type": "string"
+          },
+          "link": {
+            "type": "string"
+          },
+          "resourceId": {
+            "type": "string"
+          },
+          "fileName": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "linkName": {
+            "type": "string"
+          },
+          "resourceStatus": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "resourceExtension": {
+            "type": "string"
+          },
+          "serviceName": {
+            "type": "string"
+          },
+          "requestUserData": {
+            "type": "boolean"
+          },
+          "allowDownload": {
+            "type": "boolean"
+          },
+          "isPasswordProtected": {
+            "type": "boolean"
+          },
+          "canDisplayProfile": {
+            "type": "boolean"
+          },
+          "useShortenLink": {
+            "type": "boolean"
+          },
+          "passwordText": {
+            "type": "string"
+          },
+          "inputFields": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Field"
+            }
+          },
+          "roleId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "expirationDate": {
+            "type": "string"
+          },
+          "expirationDateInMillis": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "register": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Register"
+            }
+          },
+          "password": {
+            "$ref": "#/components/schemas/Password"
+          },
+          "report": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Report"
+            }
+          },
+          "timeline": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Timeline"
+            }
+          },
+          "createdTimeInMillis": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "createdTime": {
+            "type": "string"
+          },
+          "createdTimeI18": {
+            "type": "string"
+          },
+          "modifiedTimeInMillis": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "modifiedTime": {
+            "type": "string"
+          },
+          "modifiedTimeI18": {
+            "type": "string"
+          },
+          "downloadUrl": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          },
+          "view": {
+            "$ref": "#/components/schemas/ViewPreferenceInfo"
+          },
+          "embedLinkMode": {
+            "$ref": "#/components/schemas/EmbedMode"
+          },
+          "downloadLink": {
+            "$ref": "#/components/schemas/DownloadLink"
+          },
+          "type": {
+            "type": "string"
+          },
+          "modifiedBy": {
+            "type": "string"
+          },
+          "createdBy": {
+            "type": "string"
+          },
+          "linkType": {
+            "type": "string"
+          },
+          "isExpired": {
+            "type": "boolean"
+          }
+        }
+      },
+      "Password": {
+        "type": "object",
+        "properties": {
+          "linkId": {
+            "type": "string"
+          },
+          "passwordText": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "iam-oauth2-schema": {
+        "type": "oauth2",
+        "flows": {
+          "authorizationCode": {
+            "authorizationUrl": "https://accounts.zoho.com/oauth/v2/auth",
+            "tokenUrl": "https://accounts.zoho.com/oauth/v2/token",
+            "scopes": {
+              "WorkDrive.links.READ": "View details of external share links.",
+              "WorkDrive.links.CREATE": "Create external share links.",
+              "WorkDrive.links.UPDATE": "Update external share links.",
+              "WorkDrive.links.DELETE": "Delete external share links."
+            }
+          }
+        }
+      }
+    }
+  }
+}

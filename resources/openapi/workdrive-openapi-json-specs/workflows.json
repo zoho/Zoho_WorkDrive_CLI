@@ -1,0 +1,2832 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Zoho WorkDrive Documentation",
+    "description": "WorkDrive API",
+    "license": {
+      "name": "Apache 2.0"
+    },
+    "version": "1.0"
+  },
+  "servers": [
+    {
+      "url": "https://www.zohoapis.com/workdrive"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Workflows"
+    }
+  ],
+  "paths": {
+    "/api/v1/files/{resource_id}/workflowinstances": {
+      "get": {
+        "tags": [
+          "Workflows"
+        ],
+        "summary": "Get Workflow Instances for a file/folder",
+        "description": "Lists all workflow instances associated with a specific file or folder. Use this API to check workflows started on the resource, along with their current statuses.",
+        "operationId": "Get_Workflow_Instances_For_A_File_Folder",
+        "parameters": [
+          {
+            "name": "resource_id",
+            "in": "path",
+            "description": "The unique ID of the file or folder.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "filter[status]",
+            "in": "query",
+            "description": "Allowed values: \"in_progress\" or \"completed\". Use this filter to retrieve workflow instances based on their current execution state.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page[limit]",
+            "in": "query",
+            "description": "Items per page (max 50).",
+            "schema": {
+              "type": "string"
+            },
+            "example": 50
+          },
+          {
+            "name": "page[offset]",
+            "in": "query",
+            "description": "Pagination offset.",
+            "schema": {
+              "type": "string"
+            },
+            "example": 0
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved workflow instances for the file or folder",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkflowInstances"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "R008": {
+                    "summary": "Unauthorized access",
+                    "description": "R008"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "iam-oauth2-schema": [
+              "WorkDrive.files.READ"
+            ]
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Workflows"
+        ],
+        "summary": "Start workflow for a file/folder",
+        "description": "Starts a workflow instance for the specified file or folder resource.",
+        "operationId": "Start_Workflow_For_A_File_Folder",
+        "parameters": [
+          {
+            "name": "resource_id",
+            "in": "path",
+            "description": "The unique ID of the file or folder.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/vnd.api+json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "title": "Start workflow for a file/folder",
+                    "required": [
+                      "type"
+                    ],
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "description": "The JSON:API resource type. Always \"workflowinstances\".",
+                        "enum": [
+                          "workflowinstances"
+                        ]
+                      },
+                      "attributes": {
+                        "type": "object",
+                        "properties": {
+                          "workflow_id": {
+                            "type": "string",
+                            "description": "The ID of the workflow to initiate on the selected resource.",
+                            "example": "sfftb8bae590ea97a4c8ba521f751b64452ca-7321386000000003010"
+                          },
+                          "during_action_info": {
+                            "type": "array",
+                            "description": "Provide During Action values for the initial transition when configured (for example: approvers, reviewers, due dates, or other fields), as shown in the payload. Use the Get Actions for a Transition API to fetch configured During Actions and construct this payload. To get the start transition ID, read start_transition -> ID from the Workflow GET API response. Supported custom metadata value formats: text -> string, multiline_text -> string, number -> numeric value, datetime -> epoch milliseconds, date -> epoch milliseconds, yes_or_no -> boolean, dropdown -> single choice value, radio -> single choice value, checkbox -> JSON array of choice values, email -> valid email address, multi_email -> JSON array of valid email addresses. If a field is marked Mandatory in workflow configuration, you must provide a non-empty value.",
+                            "format": "json",
+                            "example": "[{\"action_id\":\"sfftb8bae590ea97a4c8ba521f751b64452ca-7321386000000003055\",\"details\":{\"custom_meta_details\":{\"data_template_id\":\"sfftb8bae590ea97a4c8ba521f751b64452ca-7321386000000003011\",\"custom_data\":[{\"value\":[\"reyansh.ahuja@zylker.com\"],\"custom_field_id\":\"sfftb8bae590ea97a4c8ba521f751b64452ca-NzMyMTM4NjAwMDAwMDAwMzAxMS03MzIxMzg2MDAwMDAwMDAzMDE1\"},{\"value\":\"Kindly review this file.\",\"custom_field_id\":\"sfftb8bae590ea97a4c8ba521f751b64452ca-NzMyMTM4NjAwMDAwMDAwMzAxMS03MzIxMzg2MDAwMDAwMDAzMDE2\"},{\"value\":1765521000000,\"custom_field_id\":\"sfftb8bae590ea97a4c8ba521f751b64452ca-NzMyMTM4NjAwMDAwMDAwMzAxMS03MzIxMzg2MDAwMDAwMDAzMDE3\"}]}}}]",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "action_id": {
+                                  "type": "string",
+                                  "description": "The ID of the configured During Action. Provide this for each entry in during_action_info. Use the Get Actions for a Transition API and copy the action ID from its response.",
+                                  "example": "sfftb8bae590ea97a4c8ba521f751b64452ca-7321386000000003055"
+                                },
+                                "details": {
+                                  "type": "object",
+                                  "properties": {
+                                    "custom_meta_details": {
+                                      "type": "object",
+                                      "properties": {
+                                        "data_template_id": {
+                                          "type": "string",
+                                          "description": "The ID of the data template configured in this action. Get this from the Get Actions for a Transition API response under custom_meta_details.",
+                                          "example": "sfftb8bae590ea97a4c8ba521f751b64452ca-7321386000000003011"
+                                        },
+                                        "custom_data": {
+                                          "type": "array",
+                                          "description": "The list of field values for this data_template_id. Include only configured fields from the Get Actions for a Transition API response. Each item must include custom_field_id and value in the expected format for that field type. If a field is marked Mandatory in workflow configuration, you must provide a non-empty value.",
+                                          "format": "json",
+                                          "example": "[{\"value\":[\"reyansh.ahuja@zylker.com\"],\"custom_field_id\":\"sfftb8bae590ea97a4c8ba521f751b64452ca-NzMyMTM4NjAwMDAwMDAwMzAxMS03MzIxMzg2MDAwMDAwMDAzMDE1\"},{\"value\":\"Kindly review this file.\",\"custom_field_id\":\"sfftb8bae590ea97a4c8ba521f751b64452ca-NzMyMTM4NjAwMDAwMDAwMzAxMS03MzIxMzg2MDAwMDAwMDAzMDE2\"},{\"value\":1765521000000,\"custom_field_id\":\"sfftb8bae590ea97a4c8ba521f751b64452ca-NzMyMTM4NjAwMDAwMDAwMzAxMS03MzIxMzg2MDAwMDAwMDAzMDE3\"}]",
+                                          "items": {
+                                            "type": "object",
+                                            "properties": {
+                                              "custom_field_id": {
+                                                "type": "string",
+                                                "description": "The ID of the configured custom field in custom_meta_details.custom_data. Get this from the Get Actions for a Transition API response.",
+                                                "example": "sfftb8bae590ea97a4c8ba521f751b64452ca-NzMyMTM4NjAwMDAwMDAwMzAxMS03MzIxMzg2MDAwMDAwMDAzMDE1"
+                                              },
+                                              "value": {
+                                                "type": "string",
+                                                "description": "The value for this custom_field_id. Provide the value in the expected format for that field type (for example: string, number, boolean, epoch milliseconds for date or datetime, single choice, or array for multi-value fields). If the field is marked Mandatory in workflow configuration, you must provide a non-empty value.",
+                                                "example": "[\"reyansh.ahuja@zylker.com\"]"
+                                              }
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "description": "Custom metadata values for this action. Build this object from the Get Actions for a Transition API response and include data_template_id and custom_data for the configured fields only. For each custom_data item, pass custom_field_id and value in the expected format for that field type. If a field is marked Mandatory in workflow configuration, you must provide a non-empty value.",
+                                      "example": "{\"data_template_id\":\"sfftb8bae590ea97a4c8ba521f751b64452ca-7321386000000003011\",\"custom_data\":[{\"value\":[\"reyansh.ahuja@zylker.com\"],\"custom_field_id\":\"sfftb8bae590ea97a4c8ba521f751b64452ca-NzMyMTM4NjAwMDAwMDAwMzAxMS03MzIxMzg2MDAwMDAwMDAzMDE1\"},{\"value\":\"Kindly review this file.\",\"custom_field_id\":\"sfftb8bae590ea97a4c8ba521f751b64452ca-NzMyMTM4NjAwMDAwMDAwMzAxMS03MzIxMzg2MDAwMDAwMDAzMDE2\"},{\"value\":1765521000000,\"custom_field_id\":\"sfftb8bae590ea97a4c8ba521f751b64452ca-NzMyMTM4NjAwMDAwMDAwMzAxMS03MzIxMzg2MDAwMDAwMDAzMDE3\"}]}"
+                                    }
+                                  },
+                                  "description": "The details payload for this action_id entry in during_action_info. Build this object from the Get Actions for a Transition API response, include only the fields configured for that action (for example, custom_meta_details), and provide non-empty values for mandatory fields.",
+                                  "format": "json",
+                                  "example": "{\"custom_meta_details\":{\"data_template_id\":\"sfftb8bae590ea97a4c8ba521f751b64452ca-7321386000000003011\",\"custom_data\":[{\"value\":[\"reyansh.ahuja@zylker.com\"],\"custom_field_id\":\"sfftb8bae590ea97a4c8ba521f751b64452ca-NzMyMTM4NjAwMDAwMDAwMzAxMS03MzIxMzg2MDAwMDAwMDAzMDE1\"},{\"value\":\"Kindly review this file.\",\"custom_field_id\":\"sfftb8bae590ea97a4c8ba521f751b64452ca-NzMyMTM4NjAwMDAwMDAwMzAxMS03MzIxMzg2MDAwMDAwMDAzMDE2\"},{\"value\":1765521000000,\"custom_field_id\":\"sfftb8bae590ea97a4c8ba521f751b64452ca-NzMyMTM4NjAwMDAwMDAwMzAxMS03MzIxMzg2MDAwMDAwMDAzMDE3\"}]}}"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "data": {
+                    "type": "workflowinstances",
+                    "attributes": {
+                      "workflow_id": "sfftb8bae590ea97a4c8ba521f751b64452ca-7321386000000003010",
+                      "during_action_info": [
+                        {
+                          "action_id": "sfftb8bae590ea97a4c8ba521f751b64452ca-7321386000000003055",
+                          "details": {
+                            "custom_meta_details": {
+                              "data_template_id": "sfftb8bae590ea97a4c8ba521f751b64452ca-7321386000000003011",
+                              "custom_data": [
+                                {
+                                  "value": [
+                                    "reyansh.ahuja@zylker.com"
+                                  ],
+                                  "custom_field_id": "sfftb8bae590ea97a4c8ba521f751b64452ca-NzMyMTM4NjAwMDAwMDAwMzAxMS03MzIxMzg2MDAwMDAwMDAzMDE1"
+                                },
+                                {
+                                  "value": "Kindly review this file.",
+                                  "custom_field_id": "sfftb8bae590ea97a4c8ba521f751b64452ca-NzMyMTM4NjAwMDAwMDAwMzAxMS03MzIxMzg2MDAwMDAwMDAzMDE2"
+                                },
+                                {
+                                  "value": 1765521000000,
+                                  "custom_field_id": "sfftb8bae590ea97a4c8ba521f751b64452ca-NzMyMTM4NjAwMDAwMDAwMzAxMS03MzIxMzg2MDAwMDAwMDAzMDE3"
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Workflow started successfully for the specified file or folder",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkflowInstances"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "AT042": {
+                    "summary": "Workflow feature is not enabled by the admin for this org",
+                    "description": "AT042"
+                  },
+                  "AT046": {
+                    "summary": "Invalid manual start workflowId",
+                    "description": "AT046"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "R008": {
+                    "summary": "Unauthorized access",
+                    "description": "R008"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "AT020": {
+                    "summary": "Invalid during action",
+                    "description": "AT020"
+                  },
+                  "AT032": {
+                    "summary": "Max workflow instances count for the day reached",
+                    "description": "AT032"
+                  },
+                  "F000": {
+                    "summary": "General Exception",
+                    "description": "F000"
+                  },
+                  "AT026": {
+                    "summary": "Workflow is not active",
+                    "description": "AT026"
+                  },
+                  "AT037": {
+                    "summary": "Unable to start workflow for locked resource",
+                    "description": "AT037"
+                  },
+                  "AT007": {
+                    "summary": "This resource already running in this/some other workflow",
+                    "description": "AT007"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "iam-oauth2-schema": [
+              "WorkDrive.workflowinstances.CREATE"
+            ]
+          }
+        ]
+      }
+    },
+    "/api/v1/teams/{team_id}/workflows": {
+      "get": {
+        "tags": [
+          "Workflows"
+        ],
+        "summary": "Get All Workflows for a Team",
+        "description": "Retrieves the list of workflows configured for the specified team.",
+        "operationId": "Get_List_Of_Workflows_In_A_Team",
+        "parameters": [
+          {
+            "name": "team_id",
+            "in": "path",
+            "description": "The unique ID of the team.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved workflows for the team",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Workflows"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "R008": {
+                    "summary": "Unauthorized access",
+                    "description": "R008"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "iam-oauth2-schema": [
+              "WorkDrive.team.READ"
+            ]
+          }
+        ]
+      }
+    },
+    "/api/v1/transitions/{transition_id}/workflowactions": {
+      "get": {
+        "tags": [
+          "Workflows"
+        ],
+        "summary": "Get Actions for a Transition",
+        "description": "Fetches actions available for a workflow transition.",
+        "operationId": "Get_Actions_For_A_Transition",
+        "parameters": [
+          {
+            "name": "transition_id",
+            "in": "path",
+            "description": "The unique ID of the workflow transition.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "filter[category]",
+            "in": "query",
+            "description": "Filter by stage. Allowed values: during, after. during: returns actions for the transition's During stage. after: returns actions for the transition's After stage.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "during"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved actions for the transition",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkflowAction"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "R008": {
+                    "summary": "Unauthorized access",
+                    "description": "R008"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "iam-oauth2-schema": [
+              "WorkDrive.workflows.READ"
+            ]
+          }
+        ]
+      }
+    },
+    "/api/v1/workflowinstances/{instance_id}/transitions": {
+      "post": {
+        "tags": [
+          "Workflows"
+        ],
+        "summary": "Perform Transition for a Workflow Instance",
+        "description": "Performs the specified transition for the given workflow instance.",
+        "operationId": "Perform_Transition_For_A_Workflow_Instance",
+        "parameters": [
+          {
+            "name": "instance_id",
+            "in": "path",
+            "description": "The unique ID of the workflow instance.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/vnd.api+json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "title": "Perform Transition for a Workflow Instance",
+                    "required": [
+                      "type"
+                    ],
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "description": "The JSON:API resource type. Always \"transitions\".",
+                        "enum": [
+                          "transitions"
+                        ]
+                      },
+                      "attributes": {
+                        "type": "object",
+                        "properties": {
+                          "transition_id": {
+                            "type": "string",
+                            "description": "The ID of the transition to execute for this workflow instance. Get this from the workflow instance transitions list (transition id) in the API response, and pass that value here.",
+                            "example": "sfftb8bae590ea97a4c8ba521f751b64452ca-7321386000000003092"
+                          },
+                          "during_action_info": {
+                            "type": "array",
+                            "description": "Provide During Action values for this transition when configured (for example: approvers, reviewers, due dates, or custom metadata fields). Each item in this array follows the WorkflowAction payload structure (action_id and details). Use the Get Actions for a Transition API to fetch configured During Actions and build this payload. For each configured action, include action_id and details in the expected format. If a field is marked Mandatory in workflow configuration, you must provide a non-empty value.",
+                            "format": "json",
+                            "example": "[{\"action_id\":\"sfftb8bae590ea97a4c8ba521f751b64452ca-7321386000000003098\",\"details\":{\"custom_meta_details\":{\"data_template_id\":\"sfftb8bae590ea97a4c8ba521f751b64452ca-7321386000000003011\",\"custom_data\":[{\"value\":\"Need some improvement.\",\"custom_field_id\":\"sfftb8bae590ea97a4c8ba521f751b64452ca-NzMyMTM4NjAwMDAwMDAwMzAxMS03MzIxMzg2MDAwMDAwMDAzMDE5\"}]}}}]",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "action_id": {
+                                  "type": "string",
+                                  "description": "The ID of the configured During Action. Provide this for each entry in during_action_info. Use the Get Actions for a Transition API and copy the action ID from its response.",
+                                  "example": "sfftb8bae590ea97a4c8ba521f751b64452ca-7321386000000003098"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "data": {
+                    "type": "transitions",
+                    "attributes": {
+                      "transition_id": "sfftb8bae590ea97a4c8ba521f751b64452ca-7321386000000003092",
+                      "during_action_info": [
+                        {
+                          "action_id": "sfftb8bae590ea97a4c8ba521f751b64452ca-7321386000000003098",
+                          "details": {
+                            "custom_meta_details": {
+                              "data_template_id": "sfftb8bae590ea97a4c8ba521f751b64452ca-7321386000000003011",
+                              "custom_data": [
+                                {
+                                  "value": "Need some improvement.",
+                                  "custom_field_id": "sfftb8bae590ea97a4c8ba521f751b64452ca-NzMyMTM4NjAwMDAwMDAwMzAxMS03MzIxMzg2MDAwMDAwMDAzMDE5"
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Transition performed successfully for the workflow instance",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WDTransition"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "R008": {
+                    "summary": "Unauthorized access",
+                    "description": "R008"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "AT020": {
+                    "summary": "Invalid during action",
+                    "description": "AT020"
+                  },
+                  "AT024": {
+                    "summary": "Invalid manual transitionId",
+                    "description": "AT024"
+                  },
+                  "AT022": {
+                    "summary": "User already performed transition for current execution",
+                    "description": "AT022"
+                  },
+                  "F000": {
+                    "summary": "General Exception",
+                    "description": "F000"
+                  },
+                  "AT018": {
+                    "summary": "Transition source state id not matched with instance current state id",
+                    "description": "AT018"
+                  },
+                  "AT019": {
+                    "summary": "User not part of transition",
+                    "description": "AT019"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "iam-oauth2-schema": [
+              "WorkDrive.workflowinstances.UPDATE"
+            ]
+          }
+        ]
+      }
+    },
+    "/api/v1/users/{team_member_id}/workflowinstances": {
+      "get": {
+        "tags": [
+          "Workflows"
+        ],
+        "summary": "Get Workflow Instances for a User",
+        "description": "Retrieves all workflow instances that were either initiated by a specific user or assigned to them. Use this API to track workflows a user created, workflows awaiting their action, and to filter instances by execution type, status, resource type, or initiation time.",
+        "operationId": "Get_Workflow_Instances_For_A_User",
+        "parameters": [
+          {
+            "name": "team_member_id",
+            "in": "path",
+            "description": "The unique ID of the user.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "filter[instance_role]",
+            "in": "query",
+            "description": "Role filter. Allowed values: assignee, creator.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "assignee",
+                "creator"
+              ]
+            },
+            "example": "assignee"
+          },
+          {
+            "name": "filter[instance_status]",
+            "in": "query",
+            "description": "Status filter. Allowed values: in_progress, completed, aborted.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "in_progress",
+                "completed",
+                "aborted"
+              ]
+            }
+          },
+          {
+            "name": "filter[initiation_type]",
+            "in": "query",
+            "description": "Initiation type filter. Allowed values: automatic, manual_start.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "automatic",
+                "manual_start"
+              ]
+            }
+          },
+          {
+            "name": "filter[resource_type]",
+            "in": "query",
+            "description": "Filter by resource type category.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "filter[initiated_time]",
+            "in": "query",
+            "description": "Quick date filter. Allowed values: today, yesterday, last_week, last_30_days.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "today",
+                "yesterday",
+                "last_week",
+                "last_30_days"
+              ]
+            }
+          },
+          {
+            "name": "filter[from_initiated_time]",
+            "in": "query",
+            "description": "Start time of the initiation range in milliseconds.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "filter[to_initiated_time]",
+            "in": "query",
+            "description": "End time of the initiation range in milliseconds.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page[limit]",
+            "in": "query",
+            "description": "Maximum number of items to return (up to 50).",
+            "schema": {
+              "type": "string"
+            },
+            "example": 50
+          },
+          {
+            "name": "page[offset]",
+            "in": "query",
+            "description": "Number of items to skip before listing results.",
+            "schema": {
+              "type": "string"
+            },
+            "example": 0
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "description": "Sort field. Allowed values: initiated_time, status_changed_time. Prefix with - for descending order.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "initiated_time",
+                "status_changed_time",
+                "-initiated_time",
+                "-status_changed_time"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved workflow instances for the user",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkflowInstances"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "R008": {
+                    "summary": "Unauthorized access",
+                    "description": "R008"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "iam-oauth2-schema": [
+              "WorkDrive.users.READ"
+            ]
+          }
+        ]
+      }
+    },
+    "/api/v1/workflowinstances/{instance_id}/workflowactions": {
+      "get": {
+        "tags": [
+          "Workflows"
+        ],
+        "summary": "Get During Actions for an Instance Transition",
+        "description": "Retrieves the during-actions configured for the specified transition in a workflow instance.",
+        "operationId": "Get_During_Actions_For_An_Instance_Transition",
+        "parameters": [
+          {
+            "name": "instance_id",
+            "in": "path",
+            "description": "The unique ID of the workflow instance.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "filter[transition_id]",
+            "in": "query",
+            "description": "The transition ID for which the During actions must be retrieved.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "{transition_id}"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved during actions for the instance transition",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkflowAction"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "R008": {
+                    "summary": "Unauthorized access",
+                    "description": "R008"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "iam-oauth2-schema": [
+              "WorkDrive.workflowinstances.READ"
+            ]
+          }
+        ]
+      }
+    },
+    "/api/v1/workflowinstances/{instance_id}": {
+      "get": {
+        "tags": [
+          "Workflows"
+        ],
+        "summary": "Get Workflow Instance",
+        "description": "Retrieves the complete details of a specific workflow instance, including its current state, associated transitions, and metadata.",
+        "operationId": "Get_Workflow_Instance",
+        "parameters": [
+          {
+            "name": "instance_id",
+            "in": "path",
+            "description": "The unique ID of the workflow instance.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved workflow instance details",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkflowInstances"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "R008": {
+                    "summary": "Unauthorized access",
+                    "description": "R008"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "iam-oauth2-schema": [
+              "WorkDrive.workflowinstances.READ"
+            ]
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "Workflows"
+        ],
+        "summary": "Abort Workflow for a file/folder",
+        "description": "Aborts an active workflow instance. Use this API when you want to terminate a workflow that is currently in progress. Once aborted, the instance cannot be resumed.",
+        "operationId": "Abort_Workflow_For_A_File_Folder",
+        "parameters": [
+          {
+            "name": "instance_id",
+            "in": "path",
+            "description": "The unique ID of the workflow instance to be aborted.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Workflow instance aborted successfully"
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "R008": {
+                    "summary": "Unauthorized access",
+                    "description": "R008"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "AT025": {
+                    "summary": "No active instances present for the resource",
+                    "description": "AT025"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "iam-oauth2-schema": [
+              "WorkDrive.workflowinstances.DELETE"
+            ]
+          }
+        ]
+      }
+    },
+    "/api/v1/workflowinstances/{instance_id}/transitionusers": {
+      "get": {
+        "tags": [
+          "Workflows"
+        ],
+        "summary": "Get Users for an Instance Transition",
+        "description": "Retrieves the list of pending and completed users for a specific transition within a workflow instance. Use this API to identify assignees or approvers for the selected transition.",
+        "operationId": "Get_Users_For_An_Instance_Transition",
+        "parameters": [
+          {
+            "name": "instance_id",
+            "in": "path",
+            "description": "The unique ID of the workflow instance.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "filter[transition_id]",
+            "in": "query",
+            "description": "The ID of the transition for which pending users must be retrieved.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "{transition_id}"
+          },
+          {
+            "name": "filter[status]",
+            "in": "query",
+            "description": "Allowed values: in_progress, completed. Use this to fetch pending or completed users for the transition.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "in_progress",
+                "completed"
+              ]
+            }
+          },
+          {
+            "name": "page[limit]",
+            "in": "query",
+            "description": "Limit indicates the number of items to be listed. Maximum limit is 50.",
+            "schema": {
+              "type": "string"
+            },
+            "example": 50
+          },
+          {
+            "name": "page[offset]",
+            "in": "query",
+            "description": "Offset indicates from where the listing should start.",
+            "schema": {
+              "type": "string"
+            },
+            "example": 0
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved transition users for the workflow instance",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TransitionUsers"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "R008": {
+                    "summary": "Unauthorized access",
+                    "description": "R008"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "iam-oauth2-schema": [
+              "WorkDrive.workflowinstances.READ"
+            ]
+          }
+        ]
+      }
+    },
+    "/api/v1/workflows/{workflow_id}/workflowinstances": {
+      "get": {
+        "tags": [
+          "Workflows"
+        ],
+        "summary": "Get Workflow Instances for a Workflow",
+        "description": "Retrieves all workflow instances created using a specific workflow. Use this API to track the progress, status, and lifecycle of instances originating from that workflow, with support for time-based and state-based filtering.",
+        "operationId": "Get_Workflow_Instances_For_A_Workflow",
+        "parameters": [
+          {
+            "name": "workflow_id",
+            "in": "path",
+            "description": "The unique ID of the workflow.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "filter[instance_status]",
+            "in": "query",
+            "description": "Allowed values: in_progress, completed, aborted. Filters instances by their current state.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "in_progress",
+                "completed",
+                "aborted"
+              ]
+            }
+          },
+          {
+            "name": "filter[initiated_time]",
+            "in": "query",
+            "description": "Allowed values: today, yesterday, last_week, last_30_days. Quick filters to retrieve instances based on their initiation date.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "today",
+                "yesterday",
+                "last_week",
+                "last_30_days"
+              ]
+            }
+          },
+          {
+            "name": "filter[from_initiated_time]",
+            "in": "query",
+            "description": "Start of the initiation time range, in milliseconds.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "filter[to_initiated_time]",
+            "in": "query",
+            "description": "End of the initiation time range, in milliseconds.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "filter[current_state_id]",
+            "in": "query",
+            "description": "Filters workflow instances that are currently in the specified workflow state.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page[limit]",
+            "in": "query",
+            "description": "Limit indicates the number of items to be listed. Maximum limit is 50.",
+            "schema": {
+              "type": "string"
+            },
+            "example": 50
+          },
+          {
+            "name": "page[offset]",
+            "in": "query",
+            "description": "Offset indicates from where the listing should start.",
+            "schema": {
+              "type": "string"
+            },
+            "example": 0
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "description": "Sorts the workflow instances list. Supported values: initiated_time. Prefix with - for descending order (example: -initiated_time).",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "initiated_time",
+                "-initiated_time"
+              ]
+            },
+            "example": "-initiated_time"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved workflow instances for the workflow",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkflowInstances"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "R008": {
+                    "summary": "Unauthorized access",
+                    "description": "R008"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "iam-oauth2-schema": [
+              "WorkDrive.workflows.READ"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Connections": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "source": {
+            "$ref": "#/components/schemas/ConnectionIndex"
+          },
+          "target": {
+            "$ref": "#/components/schemas/ConnectionIndex"
+          }
+        }
+      },
+      "Schedules": {
+        "type": "object",
+        "properties": {
+          "cursorLink": {
+            "$ref": "#/components/schemas/CursorLink"
+          },
+          "value": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "period": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "actionsToCreate": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WorkflowAction"
+            }
+          },
+          "actions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/JourneyAction"
+            }
+          },
+          "workflowactions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WorkflowAction"
+            }
+          },
+          "id": {
+            "type": "string"
+          }
+        }
+      },
+      "Choice": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          },
+          "operation": {
+            "type": "string"
+          }
+        }
+      },
+      "StringBuilder": {
+        "type": "object",
+        "properties": {
+          "empty": {
+            "type": "boolean"
+          }
+        }
+      },
+      "WDDeadline": {
+        "type": "object",
+        "properties": {
+          "cursorLink": {
+            "$ref": "#/components/schemas/CursorLink"
+          },
+          "period": {
+            "type": "string"
+          },
+          "value": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "customFieldId": {
+            "type": "string"
+          },
+          "schedulesToCreate": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Schedules"
+            }
+          },
+          "schedules": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Schedules"
+            }
+          },
+          "id": {
+            "type": "string"
+          }
+        }
+      },
+      "CustomFieldProperties": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "is_mandatory": {
+            "type": "boolean"
+          },
+          "isSearchable": {
+            "type": "boolean"
+          },
+          "max_value": {
+            "type": "string"
+          },
+          "default_value": {
+            "type": "string"
+          },
+          "min_value": {
+            "type": "string"
+          },
+          "max_char_length": {
+            "type": "string"
+          },
+          "allowedDate": {
+            "$ref": "#/components/schemas/AllowedDate"
+          }
+        }
+      },
+      "WDState": {
+        "type": "object",
+        "properties": {
+          "cursorLink": {
+            "$ref": "#/components/schemas/CursorLink"
+          },
+          "workflow_id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "module": {
+            "type": "string"
+          },
+          "state_id_str": {
+            "type": "string"
+          },
+          "waitForEveryone": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "action": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/JourneyAction"
+            }
+          },
+          "workflowactions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WorkflowAction"
+            }
+          },
+          "deadline": {
+            "$ref": "#/components/schemas/WDDeadline"
+          },
+          "state_id": {
+            "type": "string"
+          }
+        }
+      },
+      "InstanceLogs": {
+        "type": "object",
+        "properties": {
+          "cursorLink": {
+            "$ref": "#/components/schemas/CursorLink"
+          },
+          "fromStateId": {
+            "$ref": "#/components/schemas/StringBuilder"
+          },
+          "fromStateName": {
+            "type": "string"
+          },
+          "toStateId": {
+            "$ref": "#/components/schemas/StringBuilder"
+          },
+          "toStateName": {
+            "type": "string"
+          },
+          "executedTransitionId": {
+            "$ref": "#/components/schemas/StringBuilder"
+          },
+          "executedTransitionName": {
+            "type": "string"
+          },
+          "executedTransitionModule": {
+            "type": "string"
+          },
+          "executedTriggerId": {
+            "$ref": "#/components/schemas/StringBuilder"
+          },
+          "executedTriggerType": {
+            "type": "string"
+          },
+          "executedBy": {
+            "type": "string"
+          },
+          "executedByUserType": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "executedTimeInMillis": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "versionNumber": {
+            "type": "string"
+          },
+          "triggerEventInfo": {
+            "type": "string"
+          },
+          "owner": {
+            "type": "string"
+          },
+          "performedActionEvents": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Timeline"
+            }
+          },
+          "performedTransitionEvents": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Timeline"
+            }
+          },
+          "executedByAvatarUrl": {
+            "type": "string"
+          },
+          "executedByUser": {
+            "type": "string"
+          },
+          "executedTime": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          }
+        }
+      },
+      "Cursor": {
+        "type": "object",
+        "properties": {
+          "hasNext": {
+            "type": "boolean"
+          },
+          "next": {
+            "type": "string"
+          }
+        }
+      },
+      "ConnectionIndex": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "index": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "CustomMetaData": {
+        "type": "object",
+        "properties": {
+          "cursorLink": {
+            "$ref": "#/components/schemas/CursorLink"
+          },
+          "custommetadata_id": {
+            "type": "string"
+          },
+          "resource_id": {
+            "type": "string"
+          },
+          "data_template_id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "custom_data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CustomFields"
+            }
+          },
+          "status": {
+            "type": "boolean"
+          },
+          "can_add_or_update": {
+            "type": "boolean"
+          },
+          "is_associated_without_cf": {
+            "type": "boolean"
+          },
+          "capabilities": {
+            "$ref": "#/components/schemas/Capabilities"
+          },
+          "dataTemplateType": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "DefaultDeadlineNotificationDetails": {
+        "type": "object",
+        "properties": {
+          "recipients": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Recipient"
+            }
+          }
+        }
+      },
+      "CriteriaDetails": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "value": {
+            "type": "object"
+          },
+          "comparator": {
+            "type": "string",
+            "enum": [
+              "EQ",
+              "NEQ",
+              "LT",
+              "GT",
+              "STARTS_WITH",
+              "ENDS_WITH",
+              "BETWEEN",
+              "CONTAINS",
+              "NOT_CONTAINS",
+              "CONTAINS_WORD",
+              "NOT_CONTAINS_WORD"
+            ]
+          },
+          "group": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CriteriaDetails"
+            }
+          },
+          "group_operator": {
+            "type": "string",
+            "enum": [
+              "AND",
+              "OR"
+            ]
+          }
+        }
+      },
+      "Events": {
+        "type": "object",
+        "properties": {
+          "cursorLink": {
+            "$ref": "#/components/schemas/CursorLink"
+          },
+          "event_id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "actionType": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "event_by": {
+            "type": "string"
+          },
+          "resource_id": {
+            "type": "string"
+          },
+          "resource_type": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "resource_name": {
+            "type": "string"
+          },
+          "time": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "eventInfo": {
+            "type": "string"
+          },
+          "library_name": {
+            "type": "string"
+          },
+          "parent_id": {
+            "type": "string"
+          },
+          "from_parent_id": {
+            "type": "string"
+          },
+          "parent_resource_name": {
+            "type": "string"
+          },
+          "parent_resource_type": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "iconClass": {
+            "type": "string"
+          },
+          "actionId": {
+            "type": "string"
+          },
+          "opened_time": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "event_time": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "auditinfo": {
+            "type": "string"
+          },
+          "isSupportAccessed": {
+            "type": "boolean"
+          },
+          "isActionPerformedByAdmin": {
+            "type": "boolean"
+          },
+          "action_status": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "timeI18": {
+            "type": "string"
+          }
+        }
+      },
+      "CursorLink": {
+        "type": "object",
+        "properties": {
+          "cursor": {
+            "$ref": "#/components/schemas/Cursor"
+          }
+        }
+      },
+      "TaskDetails": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "assignerMessage": {
+            "type": "string"
+          },
+          "completionRule": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "taskType": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "dueAfter": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "roleId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "taskCollaborators": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TaskCollaboratorDetails"
+            }
+          },
+          "taskCollaboratorsRef": {
+            "type": "string"
+          },
+          "customFieldsToCollect": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CollectCustomFieldDetails"
+            }
+          }
+        }
+      },
+      "AllowedDate": {
+        "type": "object",
+        "properties": {
+          "allowedDateType": {
+            "type": "string"
+          },
+          "fromDate": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "toDate": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "WorkflowInstances": {
+        "type": "object",
+        "properties": {
+          "cursorLink": {
+            "$ref": "#/components/schemas/CursorLink"
+          },
+          "workflowId": {
+            "type": "string"
+          },
+          "journeyId": {
+            "$ref": "#/components/schemas/StringBuilder"
+          },
+          "workflowInfo": {
+            "$ref": "#/components/schemas/Workflows"
+          },
+          "currentStateInfo": {
+            "$ref": "#/components/schemas/WDState"
+          },
+          "instanceStatus": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "resourceId": {
+            "type": "string"
+          },
+          "resourceName": {
+            "type": "string"
+          },
+          "resourceIconClass": {
+            "type": "string"
+          },
+          "initiatedBy": {
+            "type": "string"
+          },
+          "initiatedTimeInMillis": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "statusChangedTimeInMillis": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "duringActionInfo": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WorkflowAction"
+            }
+          },
+          "customFunctionDetails": {
+            "$ref": "#/components/schemas/CustomFunctionDetails"
+          },
+          "customMetaData": {
+            "$ref": "#/components/schemas/CustomMetaData"
+          },
+          "transitions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WDTransition"
+            }
+          },
+          "instancelogs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InstanceLogs"
+            }
+          },
+          "transitionusers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TransitionUsers"
+            }
+          },
+          "workflowactions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WorkflowAction"
+            }
+          },
+          "initiatedByAvatarUrl": {
+            "type": "string"
+          },
+          "initiatedByUser": {
+            "type": "string"
+          },
+          "initiatedTime": {
+            "type": "string"
+          },
+          "statusChangedTime": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          }
+        }
+      },
+      "TransitionPerformer": {
+        "type": "object",
+        "properties": {
+          "cursorLink": {
+            "$ref": "#/components/schemas/CursorLink"
+          },
+          "transitionId": {
+            "type": "string"
+          },
+          "performerId": {
+            "type": "string"
+          },
+          "emailId": {
+            "type": "string"
+          },
+          "performerType": {
+            "type": "string"
+          },
+          "performerUserTypeStr": {
+            "type": "string"
+          },
+          "performerName": {
+            "type": "string"
+          },
+          "performerAvatarUrl": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          }
+        }
+      },
+      "FunctionParam": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          },
+          "dataType": {
+            "type": "string"
+          }
+        }
+      },
+      "CustomMetaDetails": {
+        "type": "object",
+        "properties": {
+          "dataTemplateId": {
+            "type": "string"
+          },
+          "customData": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CustomFieldDetails"
+            }
+          },
+          "isAssociatedWithoutCf": {
+            "type": "boolean"
+          },
+          "resourceId": {
+            "type": "string"
+          },
+          "resourceIdRef": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "isDeleted": {
+            "type": "boolean"
+          }
+        }
+      },
+      "CollectCustomFieldDetails": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "dataTemplate": {
+            "$ref": "#/components/schemas/CustomMetaDetails"
+          }
+        }
+      },
+      "NotificationDetails": {
+        "type": "object",
+        "properties": {
+          "subject": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "recipients": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Recipient"
+            }
+          },
+          "notifyVia": {
+            "$ref": "#/components/schemas/NotifyVia"
+          }
+        }
+      },
+      "ChartData": {
+        "type": "object",
+        "properties": {
+          "connections": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Connections"
+            }
+          },
+          "nodes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Nodes"
+            }
+          }
+        }
+      },
+      "ShareCollaboratorDetails": {
+        "type": "object",
+        "properties": {
+          "emailId": {
+            "type": "string"
+          },
+          "roleId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "sharedType": {
+            "type": "string"
+          },
+          "shareTo": {
+            "type": "string"
+          },
+          "shareToMemberTypeStr": {
+            "type": "string"
+          },
+          "sharedToEntity": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        }
+      },
+      "Workflows": {
+        "type": "object",
+        "properties": {
+          "cursorLink": {
+            "$ref": "#/components/schemas/CursorLink"
+          },
+          "groupId": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "modifiedTimeInMillis": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "modifiedTime": {
+            "type": "string"
+          },
+          "createdTimeInMillis": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "createdTime": {
+            "type": "string"
+          },
+          "createdByZuid": {
+            "type": "string"
+          },
+          "createdByUser": {
+            "type": "string"
+          },
+          "modifiedByZuid": {
+            "type": "string"
+          },
+          "modifiedByUser": {
+            "type": "string"
+          },
+          "sequenceNumber": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "currentRecordCount": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "chartData": {
+            "$ref": "#/components/schemas/ChartData"
+          },
+          "module": {
+            "type": "string"
+          },
+          "initiationType": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "sourceWorkflowId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "dataTemplateId": {
+            "type": "string"
+          },
+          "startTransition": {
+            "$ref": "#/components/schemas/WDTransition"
+          },
+          "creationType": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "states": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WDState"
+            }
+          },
+          "transitions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WDTransition"
+            }
+          },
+          "workflowactions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WorkflowAction"
+            }
+          },
+          "workflowinstances": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WorkflowInstances"
+            }
+          },
+          "clone": {
+            "$ref": "#/components/schemas/Workflows"
+          },
+          "workflow_id": {
+            "type": "string"
+          }
+        }
+      },
+      "Position": {
+        "type": "object",
+        "properties": {
+          "pageNumber": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "startX": {
+            "type": "number",
+            "format": "double"
+          },
+          "startY": {
+            "type": "number",
+            "format": "double"
+          },
+          "width": {
+            "type": "number",
+            "format": "double"
+          },
+          "height": {
+            "type": "number",
+            "format": "double"
+          },
+          "layoutWidth": {
+            "type": "number",
+            "format": "double"
+          },
+          "layoutHeight": {
+            "type": "number",
+            "format": "double"
+          }
+        }
+      },
+      "WDTransition": {
+        "type": "object",
+        "properties": {
+          "cursorLink": {
+            "$ref": "#/components/schemas/CursorLink"
+          },
+          "transitionId": {
+            "type": "string"
+          },
+          "workflow_id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "module": {
+            "type": "string"
+          },
+          "transition_id_str": {
+            "type": "string"
+          },
+          "source_state_id": {
+            "type": "string"
+          },
+          "target_state_id": {
+            "type": "string"
+          },
+          "triggers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WDTrigger"
+            }
+          },
+          "completionRule": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "canPerformTransition": {
+            "type": "boolean"
+          },
+          "isUserPartOfTransition": {
+            "type": "boolean"
+          },
+          "transitionperformers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TransitionPerformer"
+            }
+          },
+          "duringActionInfo": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WorkflowAction"
+            }
+          },
+          "workflowInstanceInfo": {
+            "$ref": "#/components/schemas/WorkflowInstances"
+          },
+          "customFunctionDetails": {
+            "$ref": "#/components/schemas/CustomFunctionDetails"
+          },
+          "action": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/JourneyAction"
+            }
+          },
+          "workflowactions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WorkflowAction"
+            }
+          },
+          "id": {
+            "type": "string"
+          }
+        }
+      },
+      "Recipient": {
+        "type": "object",
+        "properties": {
+          "emailId": {
+            "type": "string"
+          },
+          "recipientId": {
+            "type": "string"
+          },
+          "recipientType": {
+            "type": "string"
+          },
+          "recipientMemberTypeStr": {
+            "type": "string"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        }
+      },
+      "Nodes": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "position": {
+            "$ref": "#/components/schemas/Position"
+          },
+          "anchorPoints": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        }
+      },
+      "CustomFieldDetails": {
+        "type": "object",
+        "properties": {
+          "customFieldId": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "choices": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Choice"
+            }
+          },
+          "fieldProperties": {
+            "$ref": "#/components/schemas/CustomFieldProperties"
+          },
+          "isDeleted": {
+            "type": "boolean"
+          }
+        }
+      },
+      "EmailAdditionalInfo": {
+        "type": "object",
+        "properties": {
+          "emailId": {
+            "type": "string"
+          },
+          "userId": {
+            "type": "string"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        }
+      },
+      "ResourceDetails": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "parentId": {
+            "type": "string"
+          },
+          "parentIdRef": {
+            "type": "string"
+          },
+          "resourceId": {
+            "type": "string"
+          },
+          "resourceIdRef": {
+            "type": "string"
+          }
+        }
+      },
+      "TransitionUsers": {
+        "type": "object",
+        "properties": {
+          "cursorLink": {
+            "$ref": "#/components/schemas/CursorLink"
+          },
+          "instanceId": {
+            "type": "string"
+          },
+          "transitionId": {
+            "type": "string"
+          },
+          "userId": {
+            "type": "string"
+          },
+          "userTypeStr": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "userName": {
+            "type": "string"
+          },
+          "userAvatarUrl": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          }
+        }
+      },
+      "CustomFields": {
+        "type": "object",
+        "properties": {
+          "cursorLink": {
+            "$ref": "#/components/schemas/CursorLink"
+          },
+          "custom_field_id": {
+            "type": "string"
+          },
+          "data_template_id": {
+            "type": "string"
+          },
+          "display_name": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "column_name": {
+            "type": "string"
+          },
+          "apiName": {
+            "type": "string"
+          },
+          "field_properties": {
+            "$ref": "#/components/schemas/CustomFieldProperties"
+          },
+          "value": {
+            "type": "string"
+          },
+          "index": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "choices": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Choice"
+            }
+          },
+          "reorder_choices": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Choice"
+            }
+          },
+          "multiEmailAdditionalInfo": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EmailAdditionalInfo"
+            }
+          },
+          "emailAdditionalInfo": {
+            "$ref": "#/components/schemas/EmailAdditionalInfo"
+          },
+          "isSearchableFieldUpdateInProgress": {
+            "type": "boolean"
+          }
+        }
+      },
+      "Timeline": {
+        "type": "object",
+        "properties": {
+          "cursorLink": {
+            "$ref": "#/components/schemas/CursorLink"
+          },
+          "action_id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "action_type": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "ip_address": {
+            "type": "string"
+          },
+          "device": {
+            "type": "string"
+          },
+          "os": {
+            "type": "string"
+          },
+          "browser": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "event_by": {
+            "type": "string"
+          },
+          "event_by_user": {
+            "type": "string"
+          },
+          "eventByUserEmailId": {
+            "type": "string"
+          },
+          "user_agent": {
+            "type": "string"
+          },
+          "avatar_url": {
+            "type": "string"
+          },
+          "event_by_user_type": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "time": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "accessTime": {
+            "type": "string"
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Events"
+            }
+          },
+          "resource_name": {
+            "type": "string"
+          },
+          "operation": {
+            "type": "string"
+          },
+          "audit_info": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "byte"
+            }
+          },
+          "info": {
+            "type": "string"
+          },
+          "access_time": {
+            "type": "string"
+          }
+        }
+      },
+      "Details": {
+        "type": "object",
+        "properties": {
+          "resourceDetails": {
+            "$ref": "#/components/schemas/ResourceDetails"
+          },
+          "taskDetails": {
+            "$ref": "#/components/schemas/TaskDetails"
+          },
+          "shareDetails": {
+            "$ref": "#/components/schemas/ShareDetails"
+          },
+          "customMetaDetails": {
+            "$ref": "#/components/schemas/CustomMetaDetails"
+          },
+          "notificationDetails": {
+            "$ref": "#/components/schemas/NotificationDetails"
+          },
+          "defaultDeadlineNotificationDetails": {
+            "$ref": "#/components/schemas/DefaultDeadlineNotificationDetails"
+          },
+          "customFunctionDetails": {
+            "$ref": "#/components/schemas/CustomFunctionDetails"
+          },
+          "customFunctionExtraDetails": {
+            "$ref": "#/components/schemas/CustomFunctionDetails"
+          }
+        }
+      },
+      "JourneyAction": {
+        "type": "object",
+        "properties": {
+          "cursorLink": {
+            "$ref": "#/components/schemas/CursorLink"
+          },
+          "action_type": {
+            "type": "string"
+          },
+          "details": {
+            "$ref": "#/components/schemas/Details"
+          },
+          "module": {
+            "type": "string"
+          },
+          "action_id_str": {
+            "type": "string"
+          },
+          "category": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "action_id": {
+            "type": "string"
+          }
+        }
+      },
+      "NotifyVia": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "boolean"
+          },
+          "bell": {
+            "type": "boolean"
+          }
+        }
+      },
+      "WorkflowAction": {
+        "type": "object",
+        "properties": {
+          "cursorLink": {
+            "$ref": "#/components/schemas/CursorLink"
+          },
+          "actionType": {
+            "type": "string"
+          },
+          "details": {
+            "$ref": "#/components/schemas/Details"
+          },
+          "module": {
+            "type": "string"
+          },
+          "actionIdStr": {
+            "type": "string"
+          },
+          "category": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "action_id": {
+            "type": "string"
+          }
+        }
+      },
+      "ShareDetails": {
+        "type": "object",
+        "properties": {
+          "resourceId": {
+            "type": "string"
+          },
+          "resourceIdRef": {
+            "type": "string"
+          },
+          "shareCollaborators": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ShareCollaboratorDetails"
+            }
+          }
+        }
+      },
+      "WDTrigger": {
+        "type": "object",
+        "properties": {
+          "cursorLink": {
+            "$ref": "#/components/schemas/CursorLink"
+          },
+          "trigger_type": {
+            "type": "string"
+          },
+          "trigger_id_str": {
+            "type": "string"
+          },
+          "details": {
+            "$ref": "#/components/schemas/Details"
+          },
+          "criteria": {
+            "$ref": "#/components/schemas/CriteriaDetails"
+          },
+          "trigger_id": {
+            "type": "string"
+          }
+        }
+      },
+      "Capabilities": {
+        "type": "object",
+        "properties": {
+          "canRead": {
+            "type": "boolean"
+          },
+          "canFavourite": {
+            "type": "boolean"
+          },
+          "canShare": {
+            "type": "boolean"
+          },
+          "canRemoveShare": {
+            "type": "boolean"
+          },
+          "canDelete": {
+            "type": "boolean"
+          },
+          "canEdit": {
+            "type": "boolean"
+          },
+          "canManage": {
+            "type": "boolean"
+          },
+          "canPartialRead": {
+            "type": "boolean"
+          },
+          "canCreateFiles": {
+            "type": "boolean"
+          },
+          "canUploadFiles": {
+            "type": "boolean"
+          },
+          "canTrash": {
+            "type": "boolean"
+          },
+          "canRename": {
+            "type": "boolean"
+          },
+          "canRestore": {
+            "type": "boolean"
+          },
+          "canCopy": {
+            "type": "boolean"
+          },
+          "canMove": {
+            "type": "boolean"
+          },
+          "canZip": {
+            "type": "boolean"
+          },
+          "canDownload": {
+            "type": "boolean"
+          },
+          "canEmailattach": {
+            "type": "boolean"
+          },
+          "canPublish": {
+            "type": "boolean"
+          },
+          "canCreateTask": {
+            "type": "boolean"
+          },
+          "canShareSupport": {
+            "type": "boolean"
+          },
+          "canLabel": {
+            "type": "boolean"
+          },
+          "canDelistFile": {
+            "type": "boolean"
+          },
+          "canAssociateDataTemplate": {
+            "type": "boolean"
+          },
+          "canMandateDataTemplate": {
+            "type": "boolean"
+          },
+          "canFavorite": {
+            "type": "boolean"
+          },
+          "canCustomize": {
+            "type": "boolean"
+          },
+          "canConfigureWorkflow": {
+            "type": "boolean"
+          },
+          "canAbortWorkflow": {
+            "type": "boolean"
+          },
+          "canShowActivity": {
+            "type": "boolean"
+          },
+          "canShowAccessStats": {
+            "type": "boolean"
+          },
+          "canShowActiveWorkflowInstance": {
+            "type": "boolean"
+          },
+          "canShowWorkflowBlueprint": {
+            "type": "boolean"
+          },
+          "canCheckout": {
+            "type": "boolean"
+          },
+          "canCancelCheckout": {
+            "type": "boolean"
+          },
+          "canDiscardCheckout": {
+            "type": "boolean"
+          },
+          "canCheckin": {
+            "type": "boolean"
+          },
+          "canReadComment": {
+            "type": "boolean"
+          },
+          "canCreateComment": {
+            "type": "boolean"
+          },
+          "canDeleteComment": {
+            "type": "boolean"
+          },
+          "canEditComment": {
+            "type": "boolean"
+          },
+          "canReplytoComment": {
+            "type": "boolean"
+          },
+          "canResolveComment": {
+            "type": "boolean"
+          },
+          "canMarkAsFinal": {
+            "type": "boolean"
+          },
+          "canTrashFiles": {
+            "type": "boolean"
+          },
+          "canShareFiles": {
+            "type": "boolean"
+          },
+          "canLeave": {
+            "type": "boolean"
+          },
+          "canAddMembers": {
+            "type": "boolean"
+          },
+          "canJoin": {
+            "type": "boolean"
+          },
+          "canCreateGroup": {
+            "type": "boolean"
+          },
+          "canAccessMyfolder": {
+            "type": "boolean"
+          },
+          "canHaveOrgTemplates": {
+            "type": "boolean"
+          },
+          "canSync": {
+            "type": "boolean"
+          },
+          "canDiassociate": {
+            "type": "boolean"
+          },
+          "canSnooze": {
+            "type": "boolean"
+          },
+          "canOpenWithAddons": {
+            "type": "boolean"
+          },
+          "hasAppPermissionAlone": {
+            "type": "boolean"
+          }
+        }
+      },
+      "TaskCollaboratorDetails": {
+        "type": "object",
+        "properties": {
+          "emailId": {
+            "type": "string"
+          },
+          "emailIdRef": {
+            "type": "string"
+          },
+          "zuid": {
+            "type": "string"
+          },
+          "assignedToUsername": {
+            "type": "string"
+          },
+          "assignedTo": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        }
+      },
+      "CustomFunctionDetails": {
+        "type": "object",
+        "properties": {
+          "functionId": {
+            "type": "string"
+          },
+          "functionName": {
+            "type": "string"
+          },
+          "functionMapId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "arguments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FunctionParam"
+            }
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "iam-oauth2-schema": {
+        "type": "oauth2",
+        "flows": {
+          "authorizationCode": {
+            "authorizationUrl": "https://accounts.zoho.com/oauth/v2/auth",
+            "tokenUrl": "https://accounts.zoho.com/oauth/v2/token",
+            "scopes": {
+              "WorkDrive.users.READ": "View member details.",
+              "WorkDrive.team.READ": "View team details such as users, groups, team folders, settings, and data templates.",
+              "WorkDrive.files.READ": "View details of files and folders."
+            }
+          }
+        }
+      }
+    }
+  }
+}

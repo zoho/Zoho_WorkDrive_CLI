@@ -1,0 +1,92 @@
+{
+  "name": "@zoho-corp/workdrive-cli",
+  "version": "1.0.0-beta.1",
+  "description": "Initial Beta Version for Workdrive CLI",
+  "license": "MIT",
+  "type": "module",
+  "keywords": [
+    "zoho",
+    "workdrive",
+    "cli",
+    "files",
+    "automation"
+  ],
+  "bin": {
+    "workdrive": "dist/cli/index.cjs"
+  },
+  "files": [
+    "dist",
+    "resources",
+    "product_package",
+    "README.md",
+    "product_package/license/LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "setup": "npm ci --registry=https://registry.npmjs.org/",
+    "build": "tsup --config build/node/tsup.config.ts",
+    "dev": "tsx src/cli/index.ts",
+    "lint": "eslint .",
+    "test": "vitest run --config build/node/vitest.config.ts",
+    "test:e2e:core": "node build/scripts/e2e-files.mjs",
+    "test:e2e:broad": "node build/scripts/e2e-broad-generated.mjs",
+    "test:e2e": "node build/scripts/e2e-files.mjs && node build/scripts/e2e-broad-generated.mjs",
+    "test:preflight": "node build/scripts/test-cli-preflight.mjs",
+    "test:pack:smoke": "node build/scripts/test-packaging-smoke.mjs",
+    "test:live": "node build/scripts/test-cli-preflight.mjs && npm run test:e2e",
+    "test:surface": "npm run build && node build/scripts/verify-generated-surface.mjs",
+    "generate:command-inventory": "npm run build && node build/scripts/generate-command-inventory.mjs",
+    "generate:commands-to-test": "npm run build && node build/scripts/generate-commands-to-test.mjs",
+    "report:command-fallbacks": "npm run build && node build/scripts/report-command-fallbacks.mjs",
+    "report:oas-overlay-drift": "npm run build && node build/scripts/report-oas-overlay-drift.mjs",
+    "report:generated-surface": "npm run build && node build/scripts/generate-command-inventory.mjs && node build/scripts/report-command-fallbacks.mjs && node build/scripts/report-oas-overlay-drift.mjs",
+    "specs:serve-local": "node build/scripts/serve-local-specs.mjs",
+    "test:watch": "vitest --config build/node/vitest.config.ts",
+    "typecheck": "tsc --noEmit -p build/node/tsconfig.json",
+    "prepack": "npm run build",
+    "test:coverage": "vitest run --coverage",
+    "test:coverage:check": "node build/scripts/check-coverage.mjs"
+  },
+  "dependencies": {
+    "cli-progress": "3.12.0",
+    "commander": "15.0.0",
+    "form-data": "4.0.7",
+    "ora": "9.4.1",
+    "yauzl": "3.4.0",
+    "zod": "4.6.7"
+  },
+  "optionalDependencies": {
+    "keytar": "7.9.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/jszip": "3.4.0",
+    "@types/node": "24.13.3",
+    "@types/yauzl": "2.10.3",
+    "@vitest/coverage-v8": "4.1.12",
+    "esbuild": "0.28.2",
+    "eslint": "10.16.0",
+    "jszip": "3.10.2",
+    "tsup": "9.0.0",
+    "tsx": "4.23.1",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.75.0",
+    "vitest": "4.1.12"
+  },
+  "resolutions": {
+    "rollup": "4.60.1"
+  },
+  "allowScripts": {
+    "keytar@7.9.0": true,
+    "esbuild@0.28.2": true,
+    "fsevents@2.3.3": true
+  },
+  "overrides": {
+    "prebuild-install": {
+      "tar-fs": "3.1.4"
+    }
+  }
+}

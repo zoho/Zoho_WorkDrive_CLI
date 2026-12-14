@@ -1,0 +1,1896 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Zoho WorkDrive Documentation",
+    "description": "WorkDrive API",
+    "license": {
+      "name": "Apache 2.0"
+    },
+    "version": "1.0"
+  },
+  "servers": [
+    {
+      "url": "https://www.zohoapis.com/workdrive"
+    }
+  ],
+  "tags": [
+    {
+      "name": "File Version"
+    }
+  ],
+  "paths": {
+    "/v1/workdrive/download/{resource_id}": {
+      "get": {
+        "tags": [
+          "File Version"
+        ],
+        "summary": "Download File Version",
+        "description": "Downloads a specific version of a file in binary format.",
+        "operationId": "Download_Server_File_Version",
+        "parameters": [
+          {
+            "name": "resource_id",
+            "in": "path",
+            "description": "The unique ID of the file resource.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "version",
+            "in": "query",
+            "description": "The version number of the file to download.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "file_version_number"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success - File version downloaded successfully",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/DownloadAuthorizer"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "BAD_REQUEST - Permission issues"
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "F7003": {
+                    "summary": "Invalid OAuth token",
+                    "description": "F7003"
+                  },
+                  "A001": {
+                    "summary": "Unauthorized access",
+                    "description": "A001"
+                  }
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "PAYMENT_REQUIRED"
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "R008": {
+                    "summary": "Authorization check failed",
+                    "description": "R008"
+                  },
+                  "F7004": {
+                    "summary": "Invalid OAuth scope",
+                    "description": "F7004"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Invalid DFS details"
+          },
+          "422": {
+            "description": "VIRUS_DETECTED"
+          },
+          "423": {
+            "description": "Locked",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "F900": {
+                    "summary": "Subversion access denied",
+                    "description": "F900"
+                  },
+                  "F918": {
+                    "summary": "Resource version is locked",
+                    "description": "F918"
+                  }
+                }
+              }
+            }
+          },
+          "451": {
+            "description": "Unavailable For Legal Reasons",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "V001": {
+                    "summary": "Virus detected in file",
+                    "description": "V001"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Library not found or KMS token fetch failed"
+          }
+        },
+        "security": [
+          {
+            "iam-oauth2-schema": [
+              "WorkDrive.files.READ",
+              "ZohoFiles.files.READ"
+            ]
+          }
+        ],
+        "servers": [
+          {
+            "url": "https://download.zoho.com",
+            "variables": {}
+          }
+        ]
+      }
+    },
+    "/api/v1/versions/{version_id}": {
+      "delete": {
+        "tags": [
+          "File Version"
+        ],
+        "summary": "Delete Version",
+        "description": "Deletes a specific version of a file. Version ID is created when a user creates a new version of the file.",
+        "operationId": "Delete_Version",
+        "parameters": [
+          {
+            "name": "version_id",
+            "in": "path",
+            "description": "The value of the version to be deleted.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "F6005": {
+                    "summary": "Param length more than expected",
+                    "description": "F6005"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "V002": {
+                    "summary": "Resource version locked by another user",
+                    "description": "V002"
+                  }
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method Not Allowed",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "V001": {
+                    "summary": "Top version could not delete",
+                    "description": "V001"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "U001": {
+                    "summary": "User not logged in",
+                    "description": "U001"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "iam-oauth2-schema": [
+              "WorkDrive.files.DELETE"
+            ]
+          }
+        ]
+      }
+    },
+    "/api/v1/versions": {
+      "post": {
+        "tags": [
+          "File Version"
+        ],
+        "summary": "Restore as Top Version",
+        "description": "Restores a selected file version as the latest top version.",
+        "operationId": "Restore_To_Version",
+        "requestBody": {
+          "content": {
+            "application/vnd.api+json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "title": "Restore as Top Version",
+                    "required": [
+                      "type"
+                    ],
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "description": "The JSON:API resource type. Always \"versions\".",
+                        "enum": [
+                          "versions"
+                        ]
+                      },
+                      "attributes": {
+                        "type": "object",
+                        "properties": {
+                          "resource_id": {
+                            "type": "string",
+                            "description": "The unique ID of the file.",
+                            "example": "cjrrr55b395f872ad4b0a8c52b02eab98c1c5"
+                          },
+                          "revert_to": {
+                            "type": "string",
+                            "description": "The version of the file that needs to be set as the top version.",
+                            "example": "5.0"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "data": {
+                    "type": "versions",
+                    "attributes": {
+                      "resource_id": "cjrrr55b395f872ad4b0a8c52b02eab98c1c5",
+                      "revert_to": "5.0"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Version"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "R008": {
+                    "summary": "Unauthorized access",
+                    "description": "R008"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "R006": {
+                    "summary": "Invalid version/resource info",
+                    "description": "R006"
+                  },
+                  "R004": {
+                    "summary": "Resource Details Empty",
+                    "description": "R004"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "V003": {
+                    "summary": "Top version cannot be restored as top version",
+                    "description": "V003"
+                  },
+                  "F000": {
+                    "summary": "General exception",
+                    "description": "F000"
+                  },
+                  "R1114": {
+                    "summary": "Invalid params",
+                    "description": "R1114"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "iam-oauth2-schema": [
+              "WorkDrive.files.UPDATE"
+            ]
+          }
+        ]
+      }
+    },
+    "/api/v1/upload": {
+      "post": {
+        "tags": [
+          "File Version"
+        ],
+        "summary": "Upload New Version",
+        "description": "Uploads a new version for an existing file.",
+        "operationId": "Upload_New_Version",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "required": [
+                  "content",
+                  "parent_id"
+                ],
+                "type": "object",
+                "properties": {
+                  "filename": {
+                    "type": "string",
+                    "description": "The file name must be URL-encoded in UTF-8 format and should include the appropriate file extension."
+                  },
+                  "parent_id": {
+                    "type": "string",
+                    "description": "The unique ID of the folder where files need to be uploaded."
+                  },
+                  "override-name-exist": {
+                    "type": "string",
+                    "description": "If set as \"true\", a file with the matching name will be uploaded as a top version over the existing file. If set as \"false\", a file with the matching name will have the timestamp added to it on upload."
+                  },
+                  "content": {
+                    "type": "string",
+                    "description": "The multi-part file to be uploaded and the maximum file size is 250 MB.",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successfully uploaded new file version",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UploadAPIServlet"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "D9236": {
+                    "summary": "File extension is on the blocked list",
+                    "description": "D9236"
+                  },
+                  "D9237": {
+                    "summary": "File extension not in org-allowed list",
+                    "description": "D9237"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "R008": {
+                    "summary": "Unauthorized access",
+                    "description": "R008"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "D9202": {
+                    "summary": "File size exceeds the allowed limit",
+                    "description": "D9202"
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "D9218": {
+                    "summary": "Duplicate filename with no override",
+                    "description": "D9218"
+                  }
+                }
+              }
+            }
+          },
+          "412": {
+            "description": "Precondition Failed",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "D9244": {
+                    "summary": "Camera upload device folder not found",
+                    "description": "D9244"
+                  },
+                  "D9245": {
+                    "summary": "Invalid camera upload device folder",
+                    "description": "D9245"
+                  }
+                }
+              }
+            }
+          },
+          "417": {
+            "description": "Expectation Failed",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "D9222": {
+                    "summary": "MyFolder storage restricted",
+                    "description": "D9222"
+                  },
+                  "D9200": {
+                    "summary": "Unhandled / unknown upload error",
+                    "description": "D9200"
+                  },
+                  "D9201": {
+                    "summary": "No file content found",
+                    "description": "D9201"
+                  },
+                  "D9223": {
+                    "summary": "Team folder library storage limit exceeded",
+                    "description": "D9223"
+                  },
+                  "D9214": {
+                    "summary": "Bad input ? missing folder/resource ID",
+                    "description": "D9214"
+                  },
+                  "D9239": {
+                    "summary": "OnBehalf user is not a member of the org",
+                    "description": "D9239"
+                  },
+                  "D9219": {
+                    "summary": "Permission denied",
+                    "description": "D9219"
+                  }
+                }
+              }
+            }
+          },
+          "423": {
+            "description": "Locked",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "D9220": {
+                    "summary": "File locked by another user",
+                    "description": "D9220"
+                  }
+                }
+              }
+            }
+          },
+          "507": {
+            "description": "Insufficient Storage",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "D9211": {
+                    "summary": "Org storage quota exceeded",
+                    "description": "D9211"
+                  }
+                }
+              }
+            }
+          },
+          "509": {
+            "description": "Bandwidth Limit Exceeded",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "D9221": {
+                    "summary": "MyFolder storage quota exceeded",
+                    "description": "D9221"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "iam-oauth2-schema": [
+              "WorkDrive.files.CREATE"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Choice": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          },
+          "operation": {
+            "type": "string"
+          }
+        }
+      },
+      "StringBuilder": {
+        "type": "object",
+        "properties": {
+          "empty": {
+            "type": "boolean"
+          }
+        }
+      },
+      "StackTraceElement": {
+        "type": "object",
+        "properties": {
+          "classLoaderName": {
+            "type": "string"
+          },
+          "moduleName": {
+            "type": "string"
+          },
+          "moduleVersion": {
+            "type": "string"
+          },
+          "methodName": {
+            "type": "string"
+          },
+          "fileName": {
+            "type": "string"
+          },
+          "lineNumber": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "nativeMethod": {
+            "type": "boolean"
+          },
+          "className": {
+            "type": "string"
+          }
+        }
+      },
+      "CustomFieldProperties": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "is_mandatory": {
+            "type": "boolean"
+          },
+          "isSearchable": {
+            "type": "boolean"
+          },
+          "max_value": {
+            "type": "string"
+          },
+          "default_value": {
+            "type": "string"
+          },
+          "min_value": {
+            "type": "string"
+          },
+          "max_char_length": {
+            "type": "string"
+          },
+          "allowedDate": {
+            "$ref": "#/components/schemas/AllowedDate"
+          }
+        }
+      },
+      "Cursor": {
+        "type": "object",
+        "properties": {
+          "hasNext": {
+            "type": "boolean"
+          },
+          "next": {
+            "type": "string"
+          }
+        }
+      },
+      "PreviewZip": {
+        "type": "object",
+        "properties": {
+          "path_name": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "hash": {
+            "type": "string"
+          },
+          "extn": {
+            "type": "string"
+          },
+          "is_folder": {
+            "type": "boolean"
+          },
+          "icon_class": {
+            "type": "string"
+          },
+          "has_folders": {
+            "type": "boolean"
+          },
+          "child_folders_count": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "child_files_count": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "total_entry_size": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "children": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PreviewZip"
+            }
+          }
+        }
+      },
+      "JspPropertyGroupDescriptor": {
+        "type": "object",
+        "properties": {
+          "buffer": {
+            "type": "string"
+          },
+          "isXml": {
+            "type": "string"
+          },
+          "elIgnored": {
+            "type": "string"
+          },
+          "pageEncoding": {
+            "type": "string"
+          },
+          "scriptingInvalid": {
+            "type": "string"
+          },
+          "includePreludes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "includeCodas": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "defaultContentType": {
+            "type": "string"
+          },
+          "urlPatterns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "errorOnUndeclaredNamespace": {
+            "type": "string"
+          },
+          "deferredSyntaxAllowedAsLiteral": {
+            "type": "string"
+          },
+          "trimDirectiveWhitespaces": {
+            "type": "string"
+          }
+        }
+      },
+      "TaskCollaborators": {
+        "type": "object",
+        "properties": {
+          "cursorLink": {
+            "$ref": "#/components/schemas/CursorLink"
+          },
+          "task_collaborator_id": {
+            "type": "string"
+          },
+          "task_id": {
+            "type": "string"
+          },
+          "email_id": {
+            "type": "string"
+          },
+          "assigned_to": {
+            "type": "string"
+          },
+          "assigned_to_username": {
+            "type": "string"
+          },
+          "resolve_status": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "status_changed_time": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "modified_time": {
+            "type": "string"
+          },
+          "assignee_message": {
+            "type": "string"
+          },
+          "snooze_after": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "snooze_time_in_millis": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "snooze_time": {
+            "type": "string"
+          },
+          "member_status": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "capabilities": {
+            "$ref": "#/components/schemas/Capabilities"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        }
+      },
+      "ServletRegistration": {
+        "type": "object",
+        "properties": {
+          "runAsRole": {
+            "type": "string"
+          },
+          "mappings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "name": {
+            "type": "string"
+          },
+          "className": {
+            "type": "string"
+          },
+          "initParameters": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "DownloadAuthorizer": {
+        "type": "object",
+        "properties": {
+          "authException": {
+            "$ref": "#/components/schemas/Exception"
+          },
+          "statusCode": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "videoPreviewAuthorized": {
+            "type": "boolean"
+          },
+          "pdfpreviewAuthorized": {
+            "type": "boolean"
+          },
+          "devFilePreviewAuthorized": {
+            "type": "boolean"
+          },
+          "thumbnailAuthorized": {
+            "type": "boolean"
+          },
+          "downloadAuthorized": {
+            "type": "boolean"
+          }
+        }
+      },
+      "Version": {
+        "type": "object",
+        "properties": {
+          "version_id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "ver_id": {
+            "type": "string"
+          },
+          "createdTimeInMilliseconds": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "deletedVersionCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "status": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "isMinorVersion": {
+            "type": "boolean"
+          },
+          "isHiddenVersion": {
+            "type": "boolean"
+          },
+          "version_number": {
+            "type": "number",
+            "format": "double"
+          },
+          "isLocked": {
+            "type": "boolean"
+          },
+          "fileId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "delTime": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "delTimeI18": {
+            "type": "string"
+          },
+          "keepForever": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "watermarked": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "file_size": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "propertyBits": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "retainableVersionCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "includeKeepForeverVersions": {
+            "type": "boolean"
+          },
+          "restoreVersion": {
+            "type": "string"
+          },
+          "revert_to": {
+            "type": "string"
+          },
+          "tasks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Tasks"
+            }
+          },
+          "previewinfo": {
+            "$ref": "#/components/schemas/PreviewInfo"
+          },
+          "previewzip": {
+            "$ref": "#/components/schemas/PreviewZip"
+          },
+          "capabilities": {
+            "$ref": "#/components/schemas/VersionCapability"
+          },
+          "sizeInBytes": {
+            "type": "string"
+          },
+          "hiddenVersion": {
+            "type": "boolean"
+          },
+          "minorVersion": {
+            "type": "boolean"
+          },
+          "created_by": {
+            "type": "string",
+            "readOnly": true
+          },
+          "created_time": {
+            "type": "string",
+            "readOnly": true
+          },
+          "resource_id": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      },
+      "CursorLink": {
+        "type": "object",
+        "properties": {
+          "cursor": {
+            "$ref": "#/components/schemas/Cursor"
+          }
+        }
+      },
+      "PreviewInfo": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "preview_url": {
+            "type": "string"
+          },
+          "preview_data_url": {
+            "type": "string"
+          },
+          "preview_data_original_url": {
+            "type": "string"
+          },
+          "preview_data_hls_url": {
+            "type": "string"
+          },
+          "print_url": {
+            "type": "string"
+          },
+          "preview_status": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "poster_image": {
+            "type": "string"
+          },
+          "pubsub_key": {
+            "type": "string"
+          },
+          "pubsub_uri": {
+            "type": "string"
+          },
+          "pubsub_config": {
+            "type": "string"
+          },
+          "size": {
+            "type": "string"
+          },
+          "size_in_bytes": {
+            "type": "string"
+          },
+          "conversion_size_limit": {
+            "type": "string"
+          },
+          "conversion_size_limit_in_bytes": {
+            "type": "string"
+          },
+          "isdeveloper_file": {
+            "type": "boolean"
+          },
+          "resource_type_modified": {
+            "type": "boolean"
+          },
+          "isDownloadServerFile": {
+            "type": "boolean"
+          }
+        }
+      },
+      "AllowedDate": {
+        "type": "object",
+        "properties": {
+          "allowedDateType": {
+            "type": "string"
+          },
+          "fromDate": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "toDate": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "ServletContext": {
+        "type": "object",
+        "properties": {
+          "majorVersion": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "minorVersion": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "classLoader": {
+            "$ref": "#/components/schemas/ClassLoader"
+          },
+          "servlets": {
+            "$ref": "#/components/schemas/EnumerationServlet"
+          },
+          "initParameterNames": {
+            "$ref": "#/components/schemas/EnumerationString"
+          },
+          "servletContextName": {
+            "type": "string"
+          },
+          "servletRegistrations": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/ServletRegistration"
+            }
+          },
+          "filterRegistrations": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/FilterRegistration"
+            }
+          },
+          "sessionCookieConfig": {
+            "$ref": "#/components/schemas/SessionCookieConfig"
+          },
+          "virtualServerName": {
+            "type": "string"
+          },
+          "contextPath": {
+            "type": "string"
+          },
+          "attributeNames": {
+            "$ref": "#/components/schemas/EnumerationString"
+          },
+          "servletNames": {
+            "$ref": "#/components/schemas/EnumerationString"
+          },
+          "effectiveMajorVersion": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "effectiveMinorVersion": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "sessionTimeout": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "jspConfigDescriptor": {
+            "$ref": "#/components/schemas/JspConfigDescriptor"
+          },
+          "serverInfo": {
+            "type": "string"
+          },
+          "defaultSessionTrackingModes": {
+            "uniqueItems": true,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "COOKIE",
+                "URL",
+                "SSL"
+              ]
+            }
+          },
+          "effectiveSessionTrackingModes": {
+            "uniqueItems": true,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "COOKIE",
+                "URL",
+                "SSL"
+              ]
+            }
+          },
+          "requestCharacterEncoding": {
+            "type": "string"
+          },
+          "responseCharacterEncoding": {
+            "type": "string"
+          }
+        }
+      },
+      "ClassLoader": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "registeredAsParallelCapable": {
+            "type": "boolean"
+          },
+          "parent": {
+            "$ref": "#/components/schemas/ClassLoader"
+          },
+          "unnamedModule": {
+            "$ref": "#/components/schemas/Module"
+          },
+          "definedPackages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Package"
+            }
+          }
+        }
+      },
+      "AutomationInfo": {
+        "type": "object",
+        "properties": {
+          "journeyId": {
+            "type": "string"
+          },
+          "journeyName": {
+            "type": "string"
+          },
+          "instanceId": {
+            "type": "string"
+          }
+        }
+      },
+      "SessionCookieConfig": {
+        "type": "object",
+        "properties": {
+          "comment": {
+            "type": "string"
+          },
+          "domain": {
+            "type": "string"
+          },
+          "maxAge": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "name": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "httpOnly": {
+            "type": "boolean"
+          },
+          "secure": {
+            "type": "boolean"
+          }
+        }
+      },
+      "JspConfigDescriptor": {
+        "type": "object",
+        "properties": {
+          "taglibs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TaglibDescriptor"
+            }
+          },
+          "jspPropertyGroups": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/JspPropertyGroupDescriptor"
+            }
+          }
+        }
+      },
+      "EnumerationString": {
+        "type": "object"
+      },
+      "FilterRegistration": {
+        "type": "object",
+        "properties": {
+          "servletNameMappings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "urlPatternMappings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "name": {
+            "type": "string"
+          },
+          "className": {
+            "type": "string"
+          },
+          "initParameters": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "CollectCustomFieldDetails": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "dataTemplate": {
+            "$ref": "#/components/schemas/CustomMetaDetails"
+          }
+        }
+      },
+      "CustomMetaDetails": {
+        "type": "object",
+        "properties": {
+          "dataTemplateId": {
+            "type": "string"
+          },
+          "customData": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CustomFieldDetails"
+            }
+          },
+          "isAssociatedWithoutCf": {
+            "type": "boolean"
+          },
+          "resourceId": {
+            "type": "string"
+          },
+          "resourceIdRef": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "isDeleted": {
+            "type": "boolean"
+          }
+        }
+      },
+      "UploadAPIServlet": {
+        "type": "object",
+        "properties": {
+          "initParameterNames": {
+            "$ref": "#/components/schemas/EnumerationString"
+          },
+          "servletConfig": {
+            "$ref": "#/components/schemas/ServletConfig"
+          },
+          "servletInfo": {
+            "type": "string"
+          },
+          "servletContext": {
+            "$ref": "#/components/schemas/ServletContext"
+          },
+          "servletName": {
+            "type": "string"
+          }
+        }
+      },
+      "Tasks": {
+        "type": "object",
+        "properties": {
+          "cursorLink": {
+            "$ref": "#/components/schemas/CursorLink"
+          },
+          "resource_id": {
+            "type": "string"
+          },
+          "task_type": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "created_time_in_millis": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "created_time": {
+            "type": "string"
+          },
+          "created_by_zuid": {
+            "type": "string"
+          },
+          "created_by_user": {
+            "type": "string"
+          },
+          "due_at_millis": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "task_status": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "user_task_status": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "user_status_changed_time_millis": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "resource_name": {
+            "type": "string"
+          },
+          "modified_time_in_millis": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "modified_time": {
+            "type": "string"
+          },
+          "due_after": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "due_at": {
+            "type": "string"
+          },
+          "resource_icon_class": {
+            "type": "string"
+          },
+          "assigner_message": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "completion_rule": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "save_as_template": {
+            "type": "boolean"
+          },
+          "roleId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "collaborators": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TaskCollaborators"
+            }
+          },
+          "taskcollaborators": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TaskCollaborators"
+            }
+          },
+          "versionIdOnComplete": {
+            "$ref": "#/components/schemas/StringBuilder"
+          },
+          "versionNumberOnComplete": {
+            "type": "string"
+          },
+          "automationInfo": {
+            "$ref": "#/components/schemas/AutomationInfo"
+          },
+          "customFieldsToCollect": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CollectCustomFieldDetails"
+            }
+          },
+          "capabilities": {
+            "$ref": "#/components/schemas/Capabilities"
+          },
+          "userStatusChangedTime": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": "string"
+          },
+          "task_id": {
+            "type": "string"
+          }
+        }
+      },
+      "EnumerationServlet": {
+        "type": "object"
+      },
+      "ServletConfig": {
+        "type": "object",
+        "properties": {
+          "initParameterNames": {
+            "$ref": "#/components/schemas/EnumerationString"
+          },
+          "servletContext": {
+            "$ref": "#/components/schemas/ServletContext"
+          },
+          "servletName": {
+            "type": "string"
+          }
+        }
+      },
+      "VersionCapability": {
+        "type": "object",
+        "properties": {
+          "canRead": {
+            "type": "boolean"
+          },
+          "canEdit": {
+            "type": "boolean"
+          },
+          "canDelete": {
+            "type": "boolean"
+          }
+        }
+      },
+      "Exception": {
+        "type": "object",
+        "properties": {
+          "cause": {
+            "$ref": "#/components/schemas/Throwable"
+          },
+          "stackTrace": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StackTraceElement"
+            }
+          },
+          "message": {
+            "type": "string"
+          },
+          "suppressed": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Throwable"
+            }
+          },
+          "localizedMessage": {
+            "type": "string"
+          }
+        }
+      },
+      "CustomFieldDetails": {
+        "type": "object",
+        "properties": {
+          "customFieldId": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "choices": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Choice"
+            }
+          },
+          "fieldProperties": {
+            "$ref": "#/components/schemas/CustomFieldProperties"
+          },
+          "isDeleted": {
+            "type": "boolean"
+          }
+        }
+      },
+      "Annotation": {
+        "type": "object"
+      },
+      "ModuleDescriptor": {
+        "type": "object",
+        "properties": {
+          "open": {
+            "type": "boolean"
+          },
+          "automatic": {
+            "type": "boolean"
+          }
+        }
+      },
+      "Capabilities": {
+        "type": "object",
+        "properties": {
+          "canRead": {
+            "type": "boolean"
+          },
+          "canFavourite": {
+            "type": "boolean"
+          },
+          "canShare": {
+            "type": "boolean"
+          },
+          "canRemoveShare": {
+            "type": "boolean"
+          },
+          "canDelete": {
+            "type": "boolean"
+          },
+          "canEdit": {
+            "type": "boolean"
+          },
+          "canManage": {
+            "type": "boolean"
+          },
+          "canPartialRead": {
+            "type": "boolean"
+          },
+          "canCreateFiles": {
+            "type": "boolean"
+          },
+          "canUploadFiles": {
+            "type": "boolean"
+          },
+          "canTrash": {
+            "type": "boolean"
+          },
+          "canRename": {
+            "type": "boolean"
+          },
+          "canRestore": {
+            "type": "boolean"
+          },
+          "canCopy": {
+            "type": "boolean"
+          },
+          "canMove": {
+            "type": "boolean"
+          },
+          "canZip": {
+            "type": "boolean"
+          },
+          "canDownload": {
+            "type": "boolean"
+          },
+          "canEmailattach": {
+            "type": "boolean"
+          },
+          "canPublish": {
+            "type": "boolean"
+          },
+          "canCreateTask": {
+            "type": "boolean"
+          },
+          "canShareSupport": {
+            "type": "boolean"
+          },
+          "canLabel": {
+            "type": "boolean"
+          },
+          "canDelistFile": {
+            "type": "boolean"
+          },
+          "canAssociateDataTemplate": {
+            "type": "boolean"
+          },
+          "canMandateDataTemplate": {
+            "type": "boolean"
+          },
+          "canFavorite": {
+            "type": "boolean"
+          },
+          "canCustomize": {
+            "type": "boolean"
+          },
+          "canConfigureWorkflow": {
+            "type": "boolean"
+          },
+          "canAbortWorkflow": {
+            "type": "boolean"
+          },
+          "canShowActivity": {
+            "type": "boolean"
+          },
+          "canShowAccessStats": {
+            "type": "boolean"
+          },
+          "canShowActiveWorkflowInstance": {
+            "type": "boolean"
+          },
+          "canShowWorkflowBlueprint": {
+            "type": "boolean"
+          },
+          "canCheckout": {
+            "type": "boolean"
+          },
+          "canCancelCheckout": {
+            "type": "boolean"
+          },
+          "canDiscardCheckout": {
+            "type": "boolean"
+          },
+          "canCheckin": {
+            "type": "boolean"
+          },
+          "canReadComment": {
+            "type": "boolean"
+          },
+          "canCreateComment": {
+            "type": "boolean"
+          },
+          "canDeleteComment": {
+            "type": "boolean"
+          },
+          "canEditComment": {
+            "type": "boolean"
+          },
+          "canReplytoComment": {
+            "type": "boolean"
+          },
+          "canResolveComment": {
+            "type": "boolean"
+          },
+          "canMarkAsFinal": {
+            "type": "boolean"
+          },
+          "canTrashFiles": {
+            "type": "boolean"
+          },
+          "canShareFiles": {
+            "type": "boolean"
+          },
+          "canLeave": {
+            "type": "boolean"
+          },
+          "canAddMembers": {
+            "type": "boolean"
+          },
+          "canJoin": {
+            "type": "boolean"
+          },
+          "canCreateGroup": {
+            "type": "boolean"
+          },
+          "canAccessMyfolder": {
+            "type": "boolean"
+          },
+          "canHaveOrgTemplates": {
+            "type": "boolean"
+          },
+          "canSync": {
+            "type": "boolean"
+          },
+          "canDiassociate": {
+            "type": "boolean"
+          },
+          "canSnooze": {
+            "type": "boolean"
+          },
+          "canOpenWithAddons": {
+            "type": "boolean"
+          },
+          "hasAppPermissionAlone": {
+            "type": "boolean"
+          }
+        }
+      },
+      "TaglibDescriptor": {
+        "type": "object",
+        "properties": {
+          "taglibURI": {
+            "type": "string"
+          },
+          "taglibLocation": {
+            "type": "string"
+          }
+        }
+      },
+      "Throwable": {
+        "type": "object",
+        "properties": {
+          "cause": {
+            "$ref": "#/components/schemas/Throwable"
+          },
+          "stackTrace": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StackTraceElement"
+            }
+          },
+          "message": {
+            "type": "string"
+          },
+          "suppressed": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Throwable"
+            }
+          },
+          "localizedMessage": {
+            "type": "string"
+          }
+        }
+      },
+      "Package": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "specificationTitle": {
+            "type": "string"
+          },
+          "specificationVersion": {
+            "type": "string"
+          },
+          "specificationVendor": {
+            "type": "string"
+          },
+          "implementationTitle": {
+            "type": "string"
+          },
+          "implementationVersion": {
+            "type": "string"
+          },
+          "implementationVendor": {
+            "type": "string"
+          },
+          "annotations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Annotation"
+            }
+          },
+          "declaredAnnotations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Annotation"
+            }
+          },
+          "sealed": {
+            "type": "boolean"
+          }
+        }
+      },
+      "ModuleLayer": {
+        "type": "object"
+      },
+      "Module": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "classLoader": {
+            "$ref": "#/components/schemas/ClassLoader"
+          },
+          "descriptor": {
+            "$ref": "#/components/schemas/ModuleDescriptor"
+          },
+          "named": {
+            "type": "boolean"
+          },
+          "annotations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Annotation"
+            }
+          },
+          "declaredAnnotations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Annotation"
+            }
+          },
+          "packages": {
+            "uniqueItems": true,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "layer": {
+            "$ref": "#/components/schemas/ModuleLayer"
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "iam-oauth2-schema": {
+        "type": "oauth2",
+        "flows": {
+          "authorizationCode": {
+            "authorizationUrl": "https://accounts.zoho.com/oauth/v2/auth",
+            "tokenUrl": "https://accounts.zoho.com/oauth/v2/token",
+            "scopes": {
+              "WorkDrive.files.DELETE": "Delete comments, external share links, and associated labels and data templates.",
+              "WorkDrive.files.READ": "View details of files and folders.",
+              "ZohoFiles.files.READ": "To download files under zoho services",
+              "WorkDrive.files.CREATE": "Create files and folders. Create external links, and add comments, labels and data templates.",
+              "WorkDrive.files.UPDATE": "Update file details, comments, external share links, and associated labels and data templates."
+            }
+          }
+        }
+      }
+    }
+  }
+}
